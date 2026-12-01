@@ -18,7 +18,7 @@ Thư mục làm việc: `report_work/dong_bo_ml_20261201/`. Sao lưu trước m�
 | 2 | Rà văn phong Mở đầu → KẾT LUẬN: rào đón, phủ định thừa, giọng AI, "Vì vậy" lặp, "có thể" thừa; Mở đầu 1 trang, không nêu kết quả | 2 subagent **Opus** (biên tập viên học thuật, chỉ đọc, chia đôi văn bản, trả danh sách câu cũ → mới); session chính duyệt, áp bằng script, kiểm số không đổi |
 | 3a | Kiểm script: đánh số hình/bảng/công thức, mọi dẫn chiếu, mục lục và danh mục, trích dẫn [1]–[17] đúng thứ tự, viết tắt | Session chính |
 | 3b | Kiểm in từ ảnh trang: trang trống, khoảng trắng lớn, hình/bảng vỡ, chữ nhỏ trong hình, TLTK căn đều | 1 subagent **Sonnet** (QA in ấn, chỉ đọc) |
-| 3c | Phản biện cuối theo `tieuchicham.docx` (tiêu chí GVHD) + soát Bảng B.1 | 1 subagent **Opus** (giảng viên phản biện, chỉ đọc) |
+| 3c | Phản biện cuối theo yêu cầu của môn DL: `yeucau.docx` (yêu cầu GV Học sâu: cấu trúc, phân công 8 nhiệm vụ/3–5 việc mỗi người, Ch.1–3, chương trình hoàn thiện) + mẫu và hướng dẫn ICTU (`Huong_dan_su_dung_mau_DA_KLTN_ICTU.pdf`, `Template_DA_KLTN_ICTU/`) + yêu cầu duyệt in đã chốt; soát Bảng B.1. **Không dùng `tieuchicham.docx`**: tệp này là tiêu chí của GVHD môn ML, không có trong thư mục DL. Kết quả chỉ để tham khảo, không quy ra điểm | 1 subagent **Opus** (giảng viên phản biện, chỉ đọc) |
 | 4 | Đồng bộ README, `TAI_LIEU_BAO_VE.md/.pdf` (số TLTK, số trang), commit, TrueBrain | Session chính |
 
 ## Ghi chú kỹ thuật

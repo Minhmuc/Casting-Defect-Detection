@@ -1,6 +1,6 @@
 # Hướng dẫn hiểu và bảo vệ đề tài "Kiểm tra lỗi sản phẩm đúc kim loại"
 
-Tài liệu đọc thêm cho [README](README.md). Nội dung bám **báo cáo v4 bản in 27/11/2026** ([bao_cao/baocaocodong_v4.docx](bao_cao/baocaocodong_v4.docx): 71 tờ PDF gồm bìa, 10 trang La Mã i–x và 60 trang Ả Rập) và bộ kết quả [`casting_full_3models_01`](casting_full_3models_01/). Tài liệu dẫn theo **số mục, số hình, số bảng, số công thức** của bản in, không dẫn số trang (số trang xem [README mục 8.1](README.md#81-báo-cáo-gồm-những-gì)). Bản in đã đánh số lại Hình/Bảng Chương 2–3; dùng đúng số trong tài liệu này. Bản 60 trang (27/11/2026) thêm Hình 2.3–2.5 (phân tích khám phá dữ liệu, xem [README A2](README.md#phân-tích-khám-phá-dữ-liệu-eda)) nên các hình sau đó của Chương 2 lùi 3 số; tài liệu tham khảo 17 mục.
+Tài liệu đọc thêm cho [README](README.md). Nội dung bám **báo cáo v4 bản in 01/12/2026** ([bao_cao/baocaocodong_v4.docx](bao_cao/baocaocodong_v4.docx): 71 tờ PDF gồm bìa, 10 trang La Mã i–x và 60 trang Ả Rập) và bộ kết quả [`casting_full_3models_01`](casting_full_3models_01/). Tài liệu dẫn theo **số mục, số hình, số bảng, số công thức** của bản in, không dẫn số trang (số trang xem [README mục 8.1](README.md#81-báo-cáo-gồm-những-gì)). Bản in đã đánh số lại Hình/Bảng Chương 2–3; dùng đúng số trong tài liệu này. Bản 60 trang (27/11/2026) thêm Hình 2.3–2.5 (phân tích khám phá dữ liệu, xem [README A2](README.md#phân-tích-khám-phá-dữ-liệu-eda)) nên các hình sau đó của Chương 2 lùi 3 số; tài liệu tham khảo 17 mục.
 
 Các câu nói mẫu dùng để luyện diễn đạt. Khi trình bày, hiểu ý rồi nói lại bằng lời của mình.
 
@@ -322,7 +322,7 @@ CNN có FN (25) gấp hơn hai lần FP (12), nên bỏ sót là loại sai ch�
 
 > Chưa đủ. Chỉ 11 ảnh hai mô hình bất đồng: ResNet-18 sai riêng 8, MobileNetV2 sai riêng 3. Nếu hai mô hình ngang nhau, xác suất lệch đến mức này (tính cả hai phía) khoảng 0,23. So với CNN thì khác rõ: 35 so với 7 (ResNet-18), 36 so với 3 (MobileNetV2), xác suất đều nhỏ hơn 10⁻⁴.
 
-Nếu thầy hỏi "phép tính này là gì?": "Dạ đây là kiểm định McNemar dạng chính xác (kiểm định nhị thức trên các ảnh hai mô hình bất đồng); báo cáo mô tả bằng lời, không nêu tên."
+Nếu thầy hỏi "phép tính này là gì?": "Dạ đây là kiểm định McNemar dạng chính xác (kiểm định nhị thức trên các ảnh hai mô hình bất đồng); báo cáo mục 3.4.3 gọi đúng tên phép kiểm định này."
 
 Kết quả test cũng khớp validation: ảnh sai tại checkpoint 41 / 12 / 5 trên 986 ảnh validation, 37 / 9 / 4 trên 715 ảnh test; BCE trên test 0,1298 / 0,0354 / 0,0128, cùng thứ tự với validation loss.
 
@@ -334,7 +334,7 @@ Về chi phí (Bảng 3.6):
 | ResNet-18 | 11.219.009 | 32.897 | 990,97 | 45,35 | 9 |
 | MobileNetV2 | 2.340.033 | 82.049 | 557,11 | 10,61 | 4 |
 
-ResNet-18 học ít tham số nhất mà chậm nhất, khoảng 1,78 lần MobileNetV2, vì 11.186.112 tham số cố định vẫn chạy xuôi mỗi batch. Dung lượng tệp theo tổng tham số; tệp CNN khoảng 12 byte/tham số vì lưu kèm hai moment của Adam. Các thời gian gồm train và validation trên T4; tốc độ nhận một ảnh chưa được đo.
+ResNet-18 học ít tham số nhất mà chậm nhất, khoảng 1,78 lần MobileNetV2, vì backbone cố định vẫn chạy xuôi mỗi batch và ResNet-18 tính nhiều hơn (≈ 1,8 × 10⁹ FLOPs so với ≈ 300 triệu phép nhân–cộng mỗi ảnh). Dung lượng tệp theo tổng tham số; tệp CNN khoảng 12 byte/tham số vì lưu kèm hai moment của Adam. Các thời gian gồm train và validation trên T4; tốc độ nhận một ảnh chưa được đo.
 
 **Ngưỡng (mục 3.4.4, Bảng 3.7).** Kết quả trên dùng ngưỡng 0,5. Muốn bớt bỏ sót phải **tăng** ngưỡng (vì `p_ok ≥ ngưỡng` mới là đạt), đổi lại báo nhầm tăng. Bảng 3.7 đếm FN/FP của ba mô hình ở ngưỡng 0,1–0,99 trên test. Đây là **phân tích bổ sung để minh họa**, không dùng để chọn ngưỡng.
 

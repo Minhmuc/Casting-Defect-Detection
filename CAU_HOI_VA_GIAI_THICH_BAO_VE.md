@@ -1,6 +1,6 @@
 # Câu hỏi và giải thích bảo vệ đề tài "Kiểm tra lỗi sản phẩm đúc kim loại" (môn Học sâu)
 
-Tài liệu đọc thêm cho [README](README.md). Bám **báo cáo v4 bản in 27/11/2026** ([bao_cao/baocaocodong_v4.docx](bao_cao/baocaocodong_v4.docx), 60 trang Ả Rập) và bộ kết quả [`casting_full_3models_01`](casting_full_3models_01/). Các chỗ "mục", "Bảng", "Hình" dưới đây là số trong bản in; bản này đã đánh số lại Hình/Bảng Chương 2–3 so với bản trước. Bản 60 trang (27/11/2026) thêm Hình 2.3–2.5 (phân tích khám phá dữ liệu, xem [README A2](README.md#phân-tích-khám-phá-dữ-liệu-eda)) nên các hình sau đó của Chương 2 lùi 3 số; tài liệu tham khảo 17 mục.
+Tài liệu đọc thêm cho [README](README.md). Bám **báo cáo v4 bản in 01/12/2026** ([bao_cao/baocaocodong_v4.docx](bao_cao/baocaocodong_v4.docx), 60 trang Ả Rập) và bộ kết quả [`casting_full_3models_01`](casting_full_3models_01/). Các chỗ "mục", "Bảng", "Hình" dưới đây là số trong bản in; bản này đã đánh số lại Hình/Bảng Chương 2–3 so với bản trước. Bản 60 trang (27/11/2026) thêm Hình 2.3–2.5 (phân tích khám phá dữ liệu, xem [README A2](README.md#phân-tích-khám-phá-dữ-liệu-eda)) nên các hình sau đó của Chương 2 lùi 3 số; tài liệu tham khảo 17 mục.
 
 ## 1. Đọc kết quả huấn luyện ba mô hình (mục 3.3)
 
@@ -157,7 +157,7 @@ Seed 42 giúp tái lập cách chia. Chia phân tầng (stratify) giữ tỷ l�
 
 ### Khối inverted residual của MobileNetV2 khác khối residual của ResNet-18 thế nào?
 
-> **ResNet-18 dùng basic block** (Hình 2.7): hai Conv 3 × 3 kèm Batch Normalization, **giữ nguyên số kênh** (ví dụ 64 → 64), cộng với đầu vào qua đường nối tắt rồi ReLU: y = ReLU(F(x) + x). Đường tắt giúp gradient truyền thẳng về tầng trước, giảm gradient biến mất. Khi đổi số kênh hoặc độ phân giải, đường tắt dùng phép chiếu.
+> **ResNet-18 dùng basic block** (Hình 2.7): hai Conv 3 × 3 kèm Batch Normalization, **giữ nguyên số kênh** (ví dụ 64 → 64), cộng với đầu vào qua đường nối tắt rồi ReLU: y = ReLU(F(x) + x). Khối dư giúp mạng sâu tránh hiện tượng suy giảm (sai số huấn luyện tăng khi thêm tầng) [14]; đường tắt còn giúp gradient truyền thẳng về tầng trước, giảm gradient biến mất. Khi đổi số kênh hoặc độ phân giải, đường tắt dùng phép chiếu.
 > **MobileNetV2 dùng inverted residual** (Hình 2.9, ví dụ block_7), theo hướng mỏng → dày → mỏng:
 > 1. Conv 1 × 1 mở rộng số kênh 6 lần (64 → 384).
 > 2. Depthwise Conv 3 × 3 lọc riêng từng kênh. Cùng với bước 1 × 1, tích chập tách biệt cần ít phép tính hơn Conv 3 × 3 thường khoảng 8–9 lần.
@@ -192,11 +192,11 @@ Seed 42 giúp tái lập cách chia. Chia phân tầng (stratify) giữ tỷ l�
 
 > Chưa đủ. Chỉ 11 ảnh hai mô hình bất đồng: ResNet-18 sai riêng 8, MobileNetV2 sai riêng 3. Nếu hai mô hình ngang nhau, mỗi ảnh rơi về một bên với xác suất 0,5; xác suất lệch đến mức này (tính cả hai phía) khoảng 0,23. So với CNN thì rõ: 35 so với 7 và 36 so với 3, xác suất đều nhỏ hơn 10⁻⁴.
 
-Nếu thầy hỏi **"phép tính này là gì?"**: "Dạ đây là kiểm định McNemar dạng chính xác (kiểm định nhị thức trên các ảnh hai mô hình bất đồng); báo cáo mô tả bằng lời, không nêu tên."
+Nếu thầy hỏi **"phép tính này là gì?"**: "Dạ đây là kiểm định McNemar dạng chính xác (kiểm định nhị thức trên các ảnh hai mô hình bất đồng); báo cáo mục 3.4.3 gọi đúng tên phép kiểm định này."
 
 ### Chi phí của ba cấu hình thế nào? (Bảng 3.6)
 
-> Thời gian 30 epoch: 300,36 / 990,97 / 557,11 giây; tệp .keras 1,26 / 45,35 / 10,61 MB; ảnh test sai 37 / 9 / 4. ResNet-18 học ít tham số nhất nhưng chậm nhất, khoảng 1,78 lần MobileNetV2, vì backbone 11.186.112 tham số cố định vẫn chạy xuôi mỗi batch. Nhóm chưa đo thời gian dự đoán một ảnh.
+> Thời gian 30 epoch: 300,36 / 990,97 / 557,11 giây; tệp .keras 1,26 / 45,35 / 10,61 MB; ảnh test sai 37 / 9 / 4. ResNet-18 học ít tham số nhất nhưng chậm nhất, khoảng 1,78 lần MobileNetV2, vì backbone cố định vẫn chạy xuôi mỗi batch và ResNet-18 tính nhiều hơn (≈ 1,8 × 10⁹ FLOPs so với ≈ 300 triệu phép nhân–cộng mỗi ảnh). Nhóm chưa đo thời gian dự đoán một ảnh.
 
 ### Precision và recall khác nhau ở câu hỏi nào?
 

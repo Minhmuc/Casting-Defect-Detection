@@ -1,7 +1,7 @@
 # Tài liệu bảo vệ – Kiểm tra lỗi sản phẩm đúc kim loại
 
 **Nhóm 10 · Học phần Học sâu · ICTU** · Nguyễn Quang Minh, Nông Hữu Thịnh, Vũ Ngọc Quý · GVHD: TS. Ngô Hữu Huy
-Bám báo cáo `bao_cao/baocaocodong_v4.pdf`, bản in 27/11/2026 (60 trang Ả Rập, 37 hình, 23 bảng, 17 tài liệu tham khảo). Mọi con số lấy từ lượt chạy chính thức `casting_full_3models_01/`.
+Bám báo cáo `bao_cao/baocaocodong_v4.pdf`, bản in 01/12/2026 (60 trang Ả Rập, 37 hình, 23 bảng, 17 tài liệu tham khảo). Mọi con số lấy từ lượt chạy chính thức `casting_full_3models_01/`.
 
 > **Cách dùng.** Đây là tài liệu duy nhất cần đọc. Đọc theo thứ tự: phần 1 (thuộc lòng) → phần 2 (hiểu cả dự án như một câu chuyện) → phần 3 (lý thuyết nền) → phần 4 (phần riêng của mình) → phần 5–7 (câu hỏi, bẫy, demo). Ai đọc hết đều phải trả lời được mọi câu ở phần 5, kể cả phần mình không làm.
 > Khi nói, phân biệt rõ: **cách làm** thì dẫn "theo mục 2.x"; **con số kết quả** thì nói "ở Chương 3".
@@ -84,7 +84,7 @@ Cả ba có **cùng đầu phân loại**: GAP → Dense 64 ReLU → Dropout 0,3
 - Mỗi lần chia đôi kích thước thì gấp đôi số bộ lọc → biểu diễn nhiều mẫu hơn mà chi phí mỗi tầng không tăng.
 - GAP thay Flatten: Flatten cần (131.072 + 1) × 64 = 8.388.672 tham số cho Dense 64, GAP chỉ cần 8.256 → ít quá khớp hơn, đổi lại mất thông tin vị trí.
 
-**ResNet-18 (Hình 2.7–2.8, Bảng 2.6) [14, 16]** – trọng số ImageNet [9] từ KerasHub, **backbone đóng băng**. Basic block: hai Conv 3 × 3 + Batch Normalization tạo F(x), đầu ra **y = ReLU(F(x) + x)**. Đường nối tắt giúp khối chỉ cần học phần sai khác và gradient truyền ngược dễ hơn. Ảnh 224 → … → 7 × 7 × 512 → GAP 512. Học (512+1)·64 + 65 = **32.897** tham số.
+**ResNet-18 (Hình 2.7–2.8, Bảng 2.6) [14, 16]** – trọng số ImageNet [9] từ KerasHub, **backbone đóng băng**. Basic block: hai Conv 3 × 3 + Batch Normalization tạo F(x), đầu ra **y = ReLU(F(x) + x)**. Đường nối tắt giúp khối chỉ cần học phần sai khác, tránh hiện tượng suy giảm khi mạng sâu thêm [14], và gradient truyền ngược dễ hơn. Ảnh 224 → … → 7 × 7 × 512 → GAP 512. Học (512+1)·64 + 65 = **32.897** tham số.
 
 **MobileNetV2 (Hình 2.9–2.10, Bảng 2.7) [10, 15]** – Keras Applications, ImageNet, α = 1,0, đóng băng. **Inverted residual:** Conv 1 × 1 mở rộng (64 → 384) → depthwise 3 × 3 lọc riêng từng kênh → Conv 1 × 1 chiếu tuyến tính về 64 kênh (**không ReLU** để không mất thông tin khi nén) → cộng với đầu vào. "Ngược" vì rộng ở giữa, hẹp ở hai đầu. Tích chập tách biệt rẻ hơn Conv 3 × 3 thường khoảng 8–9 lần. Đầu ra 7 × 7 × 1280 → GAP 1280. Học (1280+1)·64 + 65 = **82.049** tham số.
 
@@ -108,7 +108,7 @@ Môi trường: Google Colab, GPU Tesla T4, TensorFlow 2.20, Keras 3.12, KerasHu
 | **MobileNetV2** | **21** | **0,0150** | **99,49%** | 557 s |
 
 - **CNN:** 3 epoch đầu đứng ở 57,20% (= tỷ lệ ảnh lỗi validation → chưa tách được lớp). Có hai đỉnh dao động ở epoch 9 và 18 rồi phục hồi. Validation loss thấp hơn train loss vì Dropout chỉ bật khi train và train loss là trung bình trong lúc trọng số đang đổi → không thấy quá khớp.
-- **ResNet-18:** sau epoch 1 đã 95,44%. Huấn luyện **lâu nhất** dù học ít tham số nhất, vì backbone 11 triệu tham số vẫn phải chạy xuôi mỗi batch.
+- **ResNet-18:** sau epoch 1 đã 95,44%. Huấn luyện **lâu nhất** dù học ít tham số nhất, vì backbone vẫn phải chạy xuôi mỗi batch và ResNet-18 tính ≈ 1,8 × 10⁹ FLOPs mỗi ảnh, MobileNetV2 chỉ ≈ 300 triệu phép nhân–cộng [14], [15].
 - **MobileNetV2:** sau epoch 1 đã 97,26%. Epoch 14 loss vọt lên 0,0696 dù chỉ thêm 12 ảnh sai → BCE phạt nặng dự đoán sai mà tự tin. Sau epoch 21 train loss vẫn giảm còn validation loss không giảm → **quá khớp nhẹ**, nên dùng checkpoint epoch 21.
 - **So sánh (Hình 3.4):** sau epoch 1, val loss CNN 0,6838 ≈ ln 2 (đoán 0,5 cho mọi ảnh), ResNet-18 0,2464, MobileNetV2 0,0923. Thứ tự MobileNetV2 < ResNet-18 < CNN giữ ở **28/30 epoch** → lựa chọn không phụ thuộc một epoch may mắn.
 
@@ -191,7 +191,7 @@ Môi trường: Google Colab, GPU Tesla T4, TensorFlow 2.20, Keras 3.12, KerasHu
 5. *85/15 là của cái gì?* – Của 6.569 ảnh train sạch, không phải của toàn bộ dữ liệu. Trên 7.284 ảnh, train ≈ 76,6%, validation ≈ 13,5%, test ≈ 9,8%.
 6. *Stratify là gì?* – Chia sao cho tỷ lệ lỗi/đạt hai phần giống nhau (57,2%).
 7. *Ảnh màu hay xám?* – Lưu 3 kênh nhưng R = G = B; chuyển 1 kênh, khi cần 3 kênh thì lặp lại.
-8. *Mô hình có "ăn gian" bằng độ sáng không?* – Có thể. Ảnh đạt sáng hơn ~10,5 mức xám nhưng phân bố chồng lấn nên độ sáng một mình không tách được. Nhóm chưa tách riêng yếu tố này; hướng làm: chuẩn hóa độ sáng từng ảnh rồi huấn luyện lại, hoặc xem Grad-CAM.
+8. *Mô hình có "ăn gian" bằng độ sáng không?* – Có thể. Ảnh đạt sáng hơn ~10,5 mức xám nhưng phân bố chồng lấn nên độ sáng một mình không tách được. Nhóm chưa tách riêng yếu tố này; hướng làm: chuẩn hóa độ sáng từng ảnh rồi huấn luyện lại, hoặc xem Grad-CAM. Bản in ghi điểm này là hạn chế (mục 3.5.4, Kết luận) và đưa vào hướng phát triển.
 9. *Có còn rò rỉ không?* – Có thể còn ảnh gần giống (biến thể tăng cường của cùng sản phẩm) vì SHA-256 chỉ bắt bản y hệt; nên 99,44% chỉ phản ánh bộ dữ liệu này. Hướng làm: băm cảm nhận (perceptual hash) hoặc so véc tơ đặc trưng.
 
 **Mô hình**
@@ -218,7 +218,7 @@ Môi trường: Google Colab, GPU Tesla T4, TensorFlow 2.20, Keras 3.12, KerasHu
 23. *Đọc ma trận nhầm lẫn MobileNetV2?* – Hàng nhãn thật, cột dự đoán, thứ tự lỗi rồi đạt: 451 lỗi đúng, 2 lỗi bị cho đạt (FN), 2 đạt bị báo lỗi (FP), 260 đạt đúng.
 24. *Tính precision và recall lớp lỗi của MobileNetV2?* – 451/(451+2) = 99,56%; 451/(451+2) = 99,56%.
 25. *Vì sao macro F1 thấp hơn F1 lỗi?* – Lớp đạt ít ảnh hơn, mỗi ảnh sai chiếm tỷ lệ lớn hơn nên F1 đạt thấp hơn.
-26. *MobileNetV2 chắc chắn tốt nhất?* – Hơn CNN thì rõ; hơn ResNet-18 thì chưa đủ khẳng định (xác suất ≈ 0,23, một seed).
+26. *MobileNetV2 chắc chắn tốt nhất?* – Hơn CNN thì rõ; hơn ResNet-18 thì chưa khẳng định được: sai 4 so với 9, kiểm định McNemar dạng chính xác cho p ≈ 0,23, chỉ một seed.
 27. *Muốn bỏ sót ít hơn thì làm gì?* – **Tăng** ngưỡng pₒₖ, chấp nhận báo nhầm nhiều hơn, và phải chọn ngưỡng trên validation.
 28. *pₒₖ = 0,96 nghĩa là đúng 96%?* – Không, điểm chưa hiệu chuẩn; `cast_def_0_150` là ảnh lỗi bị cho 0,9556.
 29. *Ảnh nào cả ba mô hình sai?* – Chỉ `cast_def_0_150.jpeg`.
@@ -230,6 +230,8 @@ Môi trường: Google Colab, GPU Tesla T4, TensorFlow 2.20, Keras 3.12, KerasHu
 32. *Đưa ảnh không phải sản phẩm đúc thì sao?* – Mô hình vẫn trả lỗi hoặc đạt vì chỉ biết hai lớp; demo chưa có bước phát hiện ảnh lạ. Đây là hạn chế.
 33. *Hướng phát triển?* – Fine-tune; nhiều seed; lọc ảnh gần giống; chọn ngưỡng theo chi phí trên validation; hiệu chuẩn; Grad-CAM; thu ảnh thật; đo độ trễ.
 34. *Tài liệu tham khảo?* – 17 mục, bài báo dùng bản đã xuất bản (ResNet CVPR 2016, MobileNetV2 CVPR 2018, Adam ICLR 2015, Guo ICML 2017, ImageNet CVPR 2009) và tài liệu chính thức Keras, TensorFlow, scikit-learn, Streamlit.
+35. *So với các nghiên cứu khác cùng bộ dữ liệu thì sao?* – Phan, Doan, Luu (2025, IJAAS 14(3)) dùng cùng tập test 715 ảnh: VGG16 sai 3, ResNet50 sai 2, CNN tự xây sai 17; họ có augmentation và không nhắc ảnh trùng. MobileNetV2 của nhóm sai 4, ngang mặt bằng này. CNN của nhóm sai 37 vì là baseline nhỏ 3 khối, học từ đầu, không augmentation; mục đích là làm mốc so sánh. Điểm riêng của nhóm: loại 64 ảnh train trùng pixel với test bằng SHA-256, các nguồn đọc được đều không xử lý việc này. (Báo cáo không trích bài này; chỉ dùng khi được hỏi. Bản PDF ở `docs/trenmang/`.)
+36. *Đường nối tắt của ResNet sinh ra để làm gì? [14] nói gì?* – He và cộng sự nêu hiện tượng **suy giảm**: mạng sâu hơn lại có sai số huấn luyện cao hơn mạng nông. Khối dư chỉ cần F(x) ≈ 0 để giữ nguyên đầu vào, nên thêm tầng không làm mạng kém đi. Đường nối tắt còn giúp gradient đi thẳng về tầng trước; ý này là giải thích bổ sung, báo cáo không gán cho [14].
 
 ---
 
@@ -248,6 +250,8 @@ Môi trường: Google Colab, GPU Tesla T4, TensorFlow 2.20, Keras 3.12, KerasHu
 | "Muốn bớt bỏ sót thì hạ ngưỡng" | Phải **tăng** ngưỡng pₒₖ |
 | "Nhóm chọn ngưỡng 0,96 theo Bảng 3.7" | Bảng 3.7 chỉ minh họa trên test; ngưỡng vẫn **0,5** |
 | "Đóng băng nên huấn luyện nhanh" | Backbone vẫn chạy xuôi; ResNet-18 lâu nhất |
+| "ResNet-18 chậm vì nhiều tham số cố định" | Chậm vì **khối lượng tính toán**: ≈ 1,8 × 10⁹ FLOPs so với ≈ 300 triệu phép nhân–cộng của MobileNetV2 |
+| "Nối tắt ResNet để chống gradient biến mất [14]" | Bài gốc [14] nêu động cơ là hiện tượng **suy giảm** (thêm tầng mà sai số huấn luyện tăng) |
 
 ---
 
@@ -275,7 +279,7 @@ Nếu demo lỗi: mở PDF, chỉ vào Hình 3.12–3.13 (tr. 54–55).
 
 | Cần chỉ | Trang | Cần chỉ | Trang |
 |---|---:|---|---:|
-| Hình 2.1 quy trình xử lý dữ liệu | 22 | Bảng 3.3, 3.4 chỉ số | 45 |
+| Hình 2.1 quy trình xử lý dữ liệu | 22 | Bảng 3.3, 3.4 chỉ số | 45–46 |
 | Hình 2.3–2.5 EDA | 24–25 | Bảng 3.5, Hình 3.5–3.7 ma trận | 46 |
 | Bảng 2.2 số ảnh qua các bước | 27 | Mục 3.4.3, xác suất ≈ 0,23 | 47 |
 | Bảng 2.5 CNN baseline | 30 | Bảng 3.6 chi phí; mục 3.4.4 | 48 |
@@ -285,4 +289,4 @@ Nếu demo lỗi: mở PDF, chỉ vào Hình 3.12–3.13 (tr. 54–55).
 | Bảng 3.2 checkpoint | 41 | Bảng 3.10 kiểm chứng | 53 |
 | Mục 3.3.5, Hình 3.4 | 43–44 | Mục 3.5.4 hạn chế | 55 |
 
-**Checklist trước buổi bảo vệ:** thuộc phần 1 · tự trả lời to 34 câu ở phần 5 · chạy thử demo trên đúng laptop mang đi · mở sẵn PDF · kiểm tra link Google Drive mã nguồn mở được ở cửa sổ ẩn danh · sạc đầy máy.
+**Checklist trước buổi bảo vệ:** thuộc phần 1 · tự trả lời to 36 câu ở phần 5 · chạy thử demo trên đúng laptop mang đi · mở sẵn PDF · kiểm tra link Google Drive mã nguồn mở được ở cửa sổ ẩn danh · sạc đầy máy.

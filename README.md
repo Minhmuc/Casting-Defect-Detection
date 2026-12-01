@@ -110,7 +110,7 @@ Báo cáo vẽ chuỗi này ở **Hình 2.1 "Quy trình xử lý dữ liệu"** 
 
 Tính trên **5.583 ảnh train thực dùng**, ảnh 300 × 300, thang xám 0–255. Nguồn: báo cáo mục 2.2.1.
 
-- **Mô tả bộ dữ liệu (theo tác giả [12]):** cánh bơm chìm (*submersible pump impeller*) đúc kim loại, chụp từ trên xuống, ảnh xám, chiếu sáng ổn định. Nguồn liệt kê 7 dạng khuyết tật đúc (rỗ khí, lỗ kim, bavia, co ngót, vật liệu khuôn, kim loại rót, luyện kim) nhưng **nhãn chỉ có lỗi/đạt**. Giấy phép **CC BY-NC-ND 4.0**, nhóm dùng cho học tập. Nguồn có hai phiên bản: 1.300 ảnh 512 × 512 chưa tăng cường và 7.348 ảnh 300 × 300 đã tăng cường; nhóm dùng bản 7.348 ảnh (nhiều hơn ≈ 5,7 lần, có test cố định).
+- **Mô tả bộ dữ liệu (theo tác giả [13]):** cánh bơm chìm (*submersible pump impeller*) đúc kim loại, chụp từ trên xuống, ảnh xám, chiếu sáng ổn định. Nguồn liệt kê 7 dạng khuyết tật đúc (rỗ khí, lỗ kim, bavia, co ngót, vật liệu khuôn, kim loại rót, luyện kim) nhưng **nhãn chỉ có lỗi/đạt**. Giấy phép **CC BY-NC-ND 4.0**, nhóm dùng cho học tập. Nguồn có hai phiên bản: 1.300 ảnh 512 × 512 chưa tăng cường và 7.348 ảnh 300 × 300 đã tăng cường; nhóm dùng bản 7.348 ảnh (nhiều hơn ≈ 5,7 lần, có test cố định).
 - **Hình 2.3 – phân bố lớp:** ảnh lỗi chiếm 57,2% ở train và validation, 63,4% ở test. Lớp ít hơn vẫn trên một phần ba (2.389 ảnh đạt trong train) → **lệch nhẹ**, nên dùng thêm chỉ số theo lớp và macro F1, không dùng class weight.
 - **Hình 2.4 – ảnh trung bình hai lớp và hiệu tuyệt đối:** cả hai lớp có cấu trúc đồng tâm (sản phẩm đặt giữa ảnh). Hiệu trung bình 12,67 mức xám, lớn nhất 37,15 ở vòng gần tâm (r = 0,20). Khuyết tật mỗi ảnh một chỗ nên **bị phép lấy trung bình làm mờ** → mô hình phải học đặc trưng cục bộ.
 - **Hình 2.5 – độ sáng và độ tương phản:** ảnh đạt **sáng hơn ảnh lỗi khoảng 10,5 mức xám** (149,82 so với 139,28), nhưng hai phân bố vẫn chồng lấn ở 140–150. Độ tương phản 62,29 so với 58,59, chồng lấn nhiều. Nguồn không giải thích chênh lệch này; nhóm **chưa kiểm chứng** nguyên nhân.
@@ -119,7 +119,7 @@ Tính trên **5.583 ảnh train thực dùng**, ảnh 300 × 300, thang xám 0�
 #### Câu hỏi dữ liệu (DL1–DL22)
 
 **DL1. Dữ liệu lấy ở đâu? Có công khai không?**
-Bộ Casting Product Image Data for Quality Inspection trên Kaggle, công khai, có trong tài liệu tham khảo [12]. Nhóm dùng thư mục `casting_data` (7.348 ảnh 300 × 300, đã chia sẵn train/test).
+Bộ Casting Product Image Data for Quality Inspection trên Kaggle, công khai, có trong tài liệu tham khảo [13]. Nhóm dùng thư mục `casting_data` (7.348 ảnh 300 × 300, đã chia sẵn train/test).
 
 **DL2. Ảnh chụp cái gì?**
 Mặt trước cánh bơm đúc, chụp từ trên xuống, sản phẩm nằm giữa ảnh trên nền xám. Mỗi ảnh một sản phẩm.
@@ -228,11 +228,11 @@ Dữ liệu chỉ có nhãn cấp ảnh (cả ảnh lỗi hay đạt), không c�
 θ*ₘ là nghiệm lý tưởng làm train loss nhỏ nhất (2.2). θ̂ₘ là checkpoint nhóm thật sự lưu: epoch có validation loss thấp nhất. Ví dụ MobileNetV2 lưu epoch 21 (validation loss thấp nhất, kết quả Chương 3), trong khi train loss thấp nhất lại ở epoch 30.
 
 **K4. Vì sao không so với kết quả của các bài báo khác?**
-Các công trình [10, 11] dùng cách chia, phiên bản dữ liệu và cấu hình khác. So số với họ không cùng điều kiện, nên nhóm chỉ so ba mô hình tự chạy trên cùng dữ liệu và cùng quy tắc đánh giá.
+Các công trình [11, 12] dùng cách chia, phiên bản dữ liệu và cấu hình khác. So số với họ không cùng điều kiện, nên nhóm chỉ so ba mô hình tự chạy trên cùng dữ liệu và cùng quy tắc đánh giá.
 
 #### Mục 2.2.1. Nguồn dữ liệu và quy ước nhãn
 
-**Mục này nói gì.** Dữ liệu là bộ *Casting Product Image Data for Quality Inspection* [12], thư mục `casting_data`: 7.348 ảnh JPEG 300 × 300 (train 6.633, test 715). Bảng 2.1 quy ước nhãn 0 = lỗi, 1 = đạt. Bộ nguồn đã có sẵn ảnh tăng cường. Hình 2.1 (đầu mục 2.2) là sơ đồ xử lý dữ liệu; Hình 2.2 là ảnh mẫu hai lớp sau tiền xử lý. Bản 60 trang thêm mô tả bộ dữ liệu (cánh bơm chìm, 7 dạng khuyết tật, giấy phép CC BY-NC-ND 4.0, hai phiên bản) và phần phân tích khám phá dữ liệu với **Hình 2.3–2.5** (xem [EDA ở A2](#phân-tích-khám-phá-dữ-liệu-eda)).
+**Mục này nói gì.** Dữ liệu là bộ *Casting Product Image Data for Quality Inspection* [13], thư mục `casting_data`: 7.348 ảnh JPEG 300 × 300 (train 6.633, test 715). Bảng 2.1 quy ước nhãn 0 = lỗi, 1 = đạt. Bộ nguồn đã có sẵn ảnh tăng cường. Hình 2.1 (đầu mục 2.2) là sơ đồ xử lý dữ liệu; Hình 2.2 là ảnh mẫu hai lớp sau tiền xử lý. Bản 60 trang thêm mô tả bộ dữ liệu (cánh bơm chìm, 7 dạng khuyết tật, giấy phép CC BY-NC-ND 4.0, hai phiên bản) và phần phân tích khám phá dữ liệu với **Hình 2.3–2.5** (xem [EDA ở A2](#phân-tích-khám-phá-dữ-liệu-eda)).
 
 **Hiểu từ gốc.**
 
@@ -1433,7 +1433,7 @@ Chỉ nói số liệu. Test có 37 ảnh lỗi tên dạng `new__0_*`, mẫu t�
 Hai điều. Lệch lớp nhẹ (lỗi 57,2% ở train, 63,4% ở test) nên báo cáo dùng chỉ số theo lớp và macro F1. Ảnh đạt sáng hơn ảnh lỗi khoảng 10,5 mức xám, nên mô hình có thể dựa một phần vào độ sáng; nhóm chưa kiểm chứng, kết quả được đọc kèm lưu ý này.
 
 **45. Tài liệu tham khảo có bao nhiêu mục? Mới thêm gì?**
-17 mục. Bản 27/11 thêm [16] Deng và cộng sự (CVPR 2009) cho bộ ImageNet, dẫn ở mục 1.5.4 và 2.3.1, và [17] tài liệu Streamlit, dẫn ở mục 3.5.3. Các bài báo khác dùng bản đã xuất bản (ResNet CVPR 2016, MobileNetV2 CVPR 2018, Adam ICLR 2015, Guo ICML 2017), không dùng bản arXiv.
+17 mục. Bản 27/11 thêm [9] Deng và cộng sự (CVPR 2009) cho bộ ImageNet, dẫn ở mục 1.5.4 và 2.3.1, và [17] tài liệu Streamlit, dẫn ở mục 3.5.3. Các bài báo khác dùng bản đã xuất bản (ResNet CVPR 2016, MobileNetV2 CVPR 2018, Adam ICLR 2015, Guo ICML 2017), không dùng bản arXiv.
 
 Đọc thêm câu hỏi và cách giải thích chi tiết: [CAU_HOI_VA_GIAI_THICH_BAO_VE.md](CAU_HOI_VA_GIAI_THICH_BAO_VE.md) · [HUONG_DAN_BAO_VE.md](HUONG_DAN_BAO_VE.md).
 
@@ -1491,7 +1491,7 @@ Bản in 27/11/2026: 71 tờ PDF = bìa + 10 trang La Mã (i–x: Lời cảm ơ
 | **Chương 1. Cơ sở lý thuyết** | 1.1 học máy, học sâu · 1.2 toán nền tảng (tensor, xác suất, entropy, gradient) · 1.3 học từ dữ liệu · 1.4 hàm mục tiêu, tối ưu, khái quát hóa · 1.5 mạng nơ-ron và CNN (1.5.3 tích chập và tầng gộp, 1.5.4 cấu trúc CNN và học chuyển giao) · 1.6 kết luận | Hình 1.1–1.13, Bảng 1.1–1.2, công thức (1.1)–(1.11); (1.11) là công thức kích thước đầu ra Conv |
 | **Chương 2. Phương pháp và mô hình** | 2.1 phát biểu bài toán · 2.2 dữ liệu (2.2.1 nguồn, nhãn và **phân tích khám phá dữ liệu**, 2.2.2 kiểm trùng, 2.2.3 chia tập, 2.2.4 chuẩn hóa) · 2.3 ba mô hình (2.3.2 CNN, 2.3.3 ResNet-18, 2.3.4 MobileNetV2) · 2.4 huấn luyện (2.4.1 ba cấu hình, 2.4.3 checkpoint, 2.4.4 tiêu chí đánh giá, 2.4.5 chọn mô hình trước test) · 2.5 kết luận | Bảng 2.1 nhãn · **2.2 số ảnh qua các bước** · 2.3 vai trò ba tập · 2.4 đầu vào/chuẩn hóa · 2.5 CNN · 2.6 ResNet-18 · 2.7 MobileNetV2 · 2.8 ba cấu hình · 2.9 thiết lập huấn luyện · **2.10 yếu tố chung/khác** · 2.11 ma trận nhầm lẫn. **Hình 2.1 quy trình xử lý dữ liệu** · 2.2 ảnh mẫu · **2.3 phân bố lớp · 2.4 ảnh trung bình hai lớp · 2.5 độ sáng và độ tương phản** · 2.6 CNN · 2.7 basic block · 2.8 ResNet-18 · 2.9 inverted residual · 2.10 MobileNetV2 · **2.11 quy trình thực nghiệm**. Công thức (2.1) mô hình, (2.2)–(2.3) bài toán tối ưu và BCE, (2.4) sigmoid, (2.5) accuracy và precision, (2.6) recall và F1 |
 | **Chương 3. Kết quả thực nghiệm bài toán kiểm tra lỗi sản phẩm đúc kim loại** | 3.1 môi trường · 3.2 kiểm tra và chia dữ liệu · 3.3 kết quả huấn luyện (3.3.1 checkpoint, 3.3.2–3.3.4 từng mô hình, **3.3.5 so sánh ba mô hình**) · 3.4 đánh giá trên test (3.4.1 chỉ số, 3.4.2 ma trận, 3.4.3 so sánh, **3.4.4 ảnh hưởng của ngưỡng**) · 3.5 phân tích và minh họa (3.5.1 ảnh đúng/sai, 3.5.2 lưu và kiểm tra mô hình, 3.5.3 demo, 3.5.4 hạn chế) · 3.6 kết luận | Bảng 3.1 phân bố dữ liệu · 3.2 checkpoint và thời gian · **3.3 accuracy/precision/recall/F1 lớp lỗi** · **3.4 chỉ số theo từng lớp** · **3.5 TP/FN/FP/TN** · **3.6 chi phí** · **3.7 FN/FP theo ngưỡng** · 3.8 bốn ảnh MobileNetV2 sai · **3.9 ảnh sai chung** · 3.10 kiểm chứng sau nạp. Hình 3.1–3.3 đường học · **3.4 validation loss chung trục** · 3.5–3.7 ma trận nhầm lẫn · 3.8–3.10 ảnh đúng/sai · **3.11 phân bố pₒₖ** · 3.12–3.13 demo |
-| Kết luận, Tài liệu tham khảo (17 tài liệu; [16] ImageNet, [17] Streamlit thêm ngày 27/11), Phụ lục (link Google Drive mã nguồn) | | |
+| Kết luận, Tài liệu tham khảo (17 tài liệu; [9] ImageNet, [17] Streamlit thêm ngày 27/11), Phụ lục (link Google Drive mã nguồn) | | |
 
 **Lật nhanh khi bảo vệ (số trang in ở chân trang):**
 
@@ -1596,7 +1596,7 @@ Bảng 3.7 (mục 3.4.4) đếm FN, FP của ba mô hình trên 715 ảnh test t
 | [Lịch sử CNN](casting_full_3models_01/history_cnn.csv) · [ResNet-18](casting_full_3models_01/history_resnet18.csv) · [MobileNetV2](casting_full_3models_01/history_mobilenetv2.csv) | Xem từng epoch (cột `epoch` đếm từ 0, báo cáo đếm từ 1) |
 | [Kiểm chứng MobileNetV2](casting_full_3models_01/demo/verification.json) · [Kiểm chứng ba mô hình](demo/models/comparison_verification.json) | Bảng 3.10 (tệp thứ hai nằm trong `demo/models/`, chỉ có sau khi chạy `prepare_models.py`) |
 | [Thư mục Google Drive của nhóm](https://drive.google.com/drive/folders/1otbkaT-wvJfNERf_CL0uapmz2M2ebSnR?usp=sharing) | Mã nguồn nộp kèm (Phụ lục) |
-| [Nguồn dữ liệu Kaggle](https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product) | Tài liệu [12] |
+| [Nguồn dữ liệu Kaggle](https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product) | Tài liệu [13] |
 | [prompt/](prompt/) | Prompt và meta-prompt của dự án (quy ước trong AGENTS.md) |
 
 ### 9.2. Checklist trước buổi bảo vệ

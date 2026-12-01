@@ -34,7 +34,7 @@ Bám báo cáo `bao_cao/baocaocodong_v4.pdf`, bản in 27/11/2026 (60 trang Ả 
 
 ### 2.2. Dữ liệu (mục 2.2, Bảng 2.1–2.3, Hình 2.1–2.5)
 
-- **Nguồn [12]:** bộ *Casting Product Image Data for Quality Inspection* (Kaggle, giấy phép CC BY-NC-ND 4.0, dùng cho học tập). Ảnh xám, chụp từ trên xuống, chiếu sáng ổn định. Nguồn liệt kê 7 dạng khuyết tật đúc (rỗ khí, lỗ kim, bavia, co ngót, vật liệu khuôn, kim loại rót, luyện kim) nhưng **nhãn chỉ có lỗi/đạt**.
+- **Nguồn [13]:** bộ *Casting Product Image Data for Quality Inspection* (Kaggle, giấy phép CC BY-NC-ND 4.0, dùng cho học tập). Ảnh xám, chụp từ trên xuống, chiếu sáng ổn định. Nguồn liệt kê 7 dạng khuyết tật đúc (rỗ khí, lỗ kim, bavia, co ngót, vật liệu khuôn, kim loại rót, luyện kim) nhưng **nhãn chỉ có lỗi/đạt**.
 - **Hai phiên bản:** 1.300 ảnh 512 × 512 chưa tăng cường, hoặc **7.348 ảnh 300 × 300 đã tăng cường sẵn** và chia sẵn train 6.633 / test 715. Nhóm dùng bản thứ hai: nhiều hơn ≈ 5,7 lần, test cố định dễ đối chiếu.
 - Ảnh JPEG lưu 3 kênh nhưng R = G = B → chuyển về ảnh xám 1 kênh, không mất thông tin. Kiểm cả 7.348 ảnh: **0 ảnh hỏng**.
 
@@ -84,9 +84,9 @@ Cả ba có **cùng đầu phân loại**: GAP → Dense 64 ReLU → Dropout 0,3
 - Mỗi lần chia đôi kích thước thì gấp đôi số bộ lọc → biểu diễn nhiều mẫu hơn mà chi phí mỗi tầng không tăng.
 - GAP thay Flatten: Flatten cần (131.072 + 1) × 64 = 8.388.672 tham số cho Dense 64, GAP chỉ cần 8.256 → ít quá khớp hơn, đổi lại mất thông tin vị trí.
 
-**ResNet-18 (Hình 2.7–2.8, Bảng 2.6) [13, 15]** – trọng số ImageNet [16] từ KerasHub, **backbone đóng băng**. Basic block: hai Conv 3 × 3 + Batch Normalization tạo F(x), đầu ra **y = ReLU(F(x) + x)**. Đường nối tắt giúp khối chỉ cần học phần sai khác và gradient truyền ngược dễ hơn. Ảnh 224 → … → 7 × 7 × 512 → GAP 512. Học (512+1)·64 + 65 = **32.897** tham số.
+**ResNet-18 (Hình 2.7–2.8, Bảng 2.6) [14, 16]** – trọng số ImageNet [9] từ KerasHub, **backbone đóng băng**. Basic block: hai Conv 3 × 3 + Batch Normalization tạo F(x), đầu ra **y = ReLU(F(x) + x)**. Đường nối tắt giúp khối chỉ cần học phần sai khác và gradient truyền ngược dễ hơn. Ảnh 224 → … → 7 × 7 × 512 → GAP 512. Học (512+1)·64 + 65 = **32.897** tham số.
 
-**MobileNetV2 (Hình 2.9–2.10, Bảng 2.7) [9, 14]** – Keras Applications, ImageNet, α = 1,0, đóng băng. **Inverted residual:** Conv 1 × 1 mở rộng (64 → 384) → depthwise 3 × 3 lọc riêng từng kênh → Conv 1 × 1 chiếu tuyến tính về 64 kênh (**không ReLU** để không mất thông tin khi nén) → cộng với đầu vào. "Ngược" vì rộng ở giữa, hẹp ở hai đầu. Tích chập tách biệt rẻ hơn Conv 3 × 3 thường khoảng 8–9 lần. Đầu ra 7 × 7 × 1280 → GAP 1280. Học (1280+1)·64 + 65 = **82.049** tham số.
+**MobileNetV2 (Hình 2.9–2.10, Bảng 2.7) [10, 15]** – Keras Applications, ImageNet, α = 1,0, đóng băng. **Inverted residual:** Conv 1 × 1 mở rộng (64 → 384) → depthwise 3 × 3 lọc riêng từng kênh → Conv 1 × 1 chiếu tuyến tính về 64 kênh (**không ReLU** để không mất thông tin khi nén) → cộng với đầu vào. "Ngược" vì rộng ở giữa, hẹp ở hai đầu. Tích chập tách biệt rẻ hơn Conv 3 × 3 thường khoảng 8–9 lần. Đầu ra 7 × 7 × 1280 → GAP 1280. Học (1280+1)·64 + 65 = **82.049** tham số.
 
 **Vì sao chọn hai mạng này:** ResNet-18 là mạng nhỏ nhất họ ResNet; MobileNetV2 là mạng nhẹ, hợp demo chạy CPU; cả hai có sẵn trọng số ImageNet trong Keras. **Vì sao đóng băng:** train chỉ ~5.600 ảnh, mục tiêu đo đóng góp của đặc trưng ImageNet với chi phí thấp. Fine-tuning **chưa làm**.
 
@@ -150,7 +150,7 @@ Môi trường: Google Colab, GPU Tesla T4, TensorFlow 2.20, Keras 3.12, KerasHu
 - **Pooling:** MaxPool 2 × 2 stride 2 chia đôi mỗi chiều, không có tham số. **GAP:** lấy trung bình mỗi kênh → 1 số/kênh.
 - **Dropout:** tắt ngẫu nhiên nơ-ron khi huấn luyện (0,3 = 30%), tắt khi dự đoán → giảm quá khớp. **Batch Normalization:** chuẩn hóa theo batch, đóng băng thì dùng thống kê đã học.
 - **Quá khớp:** train tốt, validation kém dần; **thiếu khớp:** cả hai đều kém. Validation dùng để chọn, test chỉ dùng **một lần** để đánh giá.
-- **Học chuyển giao:** dùng lại phần trích đặc trưng học trên tập lớn (ImageNet [16], ~1,2 triệu ảnh, 1.000 lớp) cho bài toán mới; **trích đặc trưng cố định** (nhóm làm) hoặc **fine-tune** (chưa làm).
+- **Học chuyển giao:** dùng lại phần trích đặc trưng học trên tập lớn (ImageNet [9], ~1,2 triệu ảnh, 1.000 lớp) cho bài toán mới; **trích đặc trưng cố định** (nhóm làm) hoặc **fine-tune** (chưa làm).
 - **Precision** = TP/(TP+FP): trong các ảnh bị báo lỗi, bao nhiêu thật sự lỗi. **Recall** = TP/(TP+FN): trong các ảnh lỗi thật, bắt được bao nhiêu. **F1** = 2PR/(P+R).
 
 ---

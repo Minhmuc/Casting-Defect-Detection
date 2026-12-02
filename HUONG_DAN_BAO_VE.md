@@ -1,6 +1,6 @@
 # Hướng dẫn hiểu và bảo vệ đề tài "Kiểm tra lỗi sản phẩm đúc kim loại"
 
-Tài liệu đọc thêm cho [README](README.md). Nội dung bám **báo cáo v4 bản in 01/12/2026** ([bao_cao/baocaocodong_v4.docx](bao_cao/baocaocodong_v4.docx): 71 tờ PDF gồm bìa, 10 trang La Mã i–x và 60 trang Ả Rập) và bộ kết quả [`casting_full_3models_01`](casting_full_3models_01/). Tài liệu dẫn theo **số mục, số hình, số bảng, số công thức** của bản in, không dẫn số trang (số trang xem [README mục 8.1](README.md#81-báo-cáo-gồm-những-gì)). Bản in đã đánh số lại Hình/Bảng Chương 2–3; dùng đúng số trong tài liệu này. Bản 60 trang (27/11/2026) thêm Hình 2.3–2.5 (phân tích khám phá dữ liệu, xem [README A2](README.md#phân-tích-khám-phá-dữ-liệu-eda)) nên các hình sau đó của Chương 2 lùi 3 số; tài liệu tham khảo 17 mục.
+Tài liệu đọc thêm cho [README](README.md). Nội dung bám **báo cáo v4 bản in 02/12/2026** ([bao_cao/baocaocodong_v4.docx](bao_cao/baocaocodong_v4.docx): 70 tờ PDF gồm bìa, 10 trang La Mã i–x và 59 trang Ả Rập) và bộ kết quả [`casting_full_3models_01`](casting_full_3models_01/). Tài liệu dẫn theo **số mục, số hình, số bảng, số công thức** của bản in, không dẫn số trang (số trang xem [README mục 8.1](README.md#81-báo-cáo-gồm-những-gì)). Bản in đã đánh số lại Hình/Bảng Chương 2–3; dùng đúng số trong tài liệu này. Bản 60 trang (27/11/2026) thêm Hình 2.3–2.5 (phân tích khám phá dữ liệu, xem [README A2](README.md#phân-tích-khám-phá-dữ-liệu-eda)) nên các hình sau đó của Chương 2 lùi 3 số. Bản 01–02/12/2026 có 15 tài liệu tham khảo, đánh số theo thứ tự trích.
 
 Các câu nói mẫu dùng để luyện diễn đạt. Khi trình bày, hiểu ý rồi nói lại bằng lời của mình.
 
@@ -30,7 +30,7 @@ Với mỗi ảnh, mô hình tạo một số `p_ok` trong khoảng 0 đến 1 t
 
 Mỗi mô hình được huấn luyện để cực tiểu binary cross-entropy trên train, công thức (2.2) và (2.3). Trong 30 epoch, nhóm giữ trạng thái có validation loss thấp nhất làm checkpoint, thay vì trạng thái có train loss nhỏ nhất, để hạn chế quá khớp.
 
-Điểm đầu ra cao vẫn có thể đi kèm dự đoán sai, như ảnh `cast_def_0_150.jpeg` ở mục 3.5.1. Điểm 0,998192 của một ảnh demo khác với accuracy 99,44% tính trên 715 ảnh test.
+Điểm đầu ra cao vẫn có thể đi kèm dự đoán sai, như ảnh `cast_def_0_150.jpeg` ở mục 3.5.1. Điểm 0,9982 của một ảnh demo khác với accuracy 99,44% tính trên 715 ảnh test.
 
 **Câu nói mẫu**
 
@@ -352,16 +352,16 @@ CNN sai 37 ảnh, ResNet-18 sai 9, MobileNetV2 sai 4. Bốn ảnh MobileNetV2 sa
 
 | Ảnh | Nhãn thật | p_ok | Dự đoán |
 |---|---|---:|---|
-| cast_def_0_150.jpeg | Lỗi | 0,955552 | Đạt |
-| cast_def_0_2102.jpeg | Lỗi | 0,502379 | Đạt |
-| cast_ok_0_16.jpeg | Đạt | 0,228884 | Lỗi |
-| cast_ok_0_7839.jpeg | Đạt | 0,244992 | Lỗi |
+| cast_def_0_150.jpeg | Lỗi | 0,9556 | Đạt |
+| cast_def_0_2102.jpeg | Lỗi | 0,5024 | Đạt |
+| cast_ok_0_16.jpeg | Đạt | 0,2289 | Lỗi |
+| cast_ok_0_7839.jpeg | Đạt | 0,2450 | Lỗi |
 
-Hai ảnh lỗi bị bỏ sót có mức điểm rất khác nhau: một ảnh điểm đạt cao, một ảnh sát ngưỡng. Ảnh `cast_def_0_150.jpeg` bị cả ba mô hình đoán là đạt (p_ok 0,708656 / 0,979930 / 0,955552), là ảnh test duy nhất cả ba cùng sai; nhìn bằng mắt nhóm không thấy vết lỗi rõ. Dữ liệu không có chú giải vị trí lỗi nên nhóm chưa xác định được nguyên nhân. Điểm sigmoid chưa hiệu chuẩn, chỉ dùng để thấy mô hình nghiêng về phía nào so với ngưỡng.
+Hai ảnh lỗi bị bỏ sót có mức điểm rất khác nhau: một ảnh điểm đạt cao, một ảnh sát ngưỡng. Ảnh `cast_def_0_150.jpeg` bị cả ba mô hình đoán là đạt (p_ok 0,7087 / 0,9799 / 0,9556), là ảnh test duy nhất cả ba cùng sai; nhìn bằng mắt nhóm không thấy vết lỗi rõ. Dữ liệu không có chú giải vị trí lỗi nên nhóm chưa xác định được nguyên nhân. Điểm sigmoid chưa hiệu chuẩn, chỉ dùng để thấy mô hình nghiêng về phía nào so với ngưỡng.
 
 **Ảnh sai chung (Bảng 3.9).** CNN và ResNet-18 cùng sai 2 ảnh, CNN và MobileNetV2 cùng sai 1, ResNet-18 và MobileNetV2 cùng sai 1. Chỉ `cast_def_0_150.jpeg` sai ở cả ba. 47 ảnh sai ở ít nhất một mô hình, 45 ảnh chỉ sai ở một mô hình; 668 ảnh đúng ở cả ba. 16 ảnh FP là 16 ảnh khác nhau. `cast_def_0_2177.jpeg` có p_ok 0,9878 ở ResNet-18 nhưng CNN cho 0,0003, MobileNetV2 cho 0,0063. Phần lớn ảnh sai gắn với từng mô hình.
 
-**Nhóm `new__0_*` (chỉ nói số liệu).** Test có 37 ảnh lỗi tên dạng `new__0_*`, mẫu tên chỉ có trong test. CNN bỏ sót 7/37 (18,9%), so với 18/416 ≈ 4,3% ở các ảnh lỗi còn lại; ResNet-18 và MobileNetV2 không sai ảnh nào trong nhóm. Không suy đoán nguyên nhân.
+**Nhóm `new__0_*` (chỉ nói số liệu).** Test có 37 ảnh lỗi tên dạng `new__0_*`, mẫu tên chỉ có trong test. CNN bỏ sót 7/37 (18,92%), so với 18/416 (4,33%) ở các ảnh lỗi còn lại; ResNet-18 và MobileNetV2 không sai ảnh nào trong nhóm. Không suy đoán nguyên nhân.
 
 **Phân bố p_ok (Hình 3.11).** Trục tung thang logarit, tam giác là ảnh sai. MobileNetV2: 448/453 ảnh lỗi có p_ok < 0,05, 253/262 ảnh đạt có p_ok > 0,95, chỉ 7 ảnh trong khoảng 0,2–0,8 (ResNet-18: 11; CNN: 76, trong đó 28 ảnh sai). Mọi ảnh có độ tự tin ≥ 0,99 đều đúng (323 / 649 / 686 ảnh), nhưng vẫn có ảnh sai dù độ tự tin ≥ 0,9 (6 / 3 / 1). Vùng trung gian quá ít ảnh nên chưa đánh giá được hiệu chuẩn.
 
@@ -390,6 +390,8 @@ Mỗi phép đối chiếu trên test dùng 5 ảnh lỗi và 5 ảnh đạt. Du
 |---|---:|---:|---:|---|
 | cast_ok_0_45.jpeg (Hình 3.12) | 0,848358 | 0,999593 | 0,998192 | Đạt |
 | cast_def_0_1059.jpeg (Hình 3.13) | 0,000039 | 0,003175 | 0,000013 | Lỗi |
+
+*Giao diện demo hiển thị 6 chữ số thập phân như bảng trên; báo cáo làm tròn 4 chữ số (mục 3.5.3: 0,8484; 0,9996; 0,9982).*
 
 Điểm lỗi bằng 1 − p_ok. Giao diện hiện 6 chữ số thập phân; quyết định nhãn dùng giá trị đầy đủ. Một ảnh đạt và một ảnh lỗi trên ba mô hình cho 6 kết quả và 6 bản ghi CSV/JSON. Chạy riêng CNN cho 2 kết quả. Thêm tệp JPG hỏng thì các ảnh hợp lệ vẫn được xử lý.
 

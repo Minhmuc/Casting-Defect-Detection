@@ -1,6 +1,6 @@
 # Câu hỏi và giải thích bảo vệ đề tài "Kiểm tra lỗi sản phẩm đúc kim loại" (môn Học sâu)
 
-Tài liệu đọc thêm cho [README](README.md). Bám **báo cáo v4 bản in 01/12/2026** ([bao_cao/baocaocodong_v4.docx](bao_cao/baocaocodong_v4.docx), 60 trang Ả Rập) và bộ kết quả [`casting_full_3models_01`](casting_full_3models_01/). Các chỗ "mục", "Bảng", "Hình" dưới đây là số trong bản in; bản này đã đánh số lại Hình/Bảng Chương 2–3 so với bản trước. Bản 60 trang (27/11/2026) thêm Hình 2.3–2.5 (phân tích khám phá dữ liệu, xem [README A2](README.md#phân-tích-khám-phá-dữ-liệu-eda)) nên các hình sau đó của Chương 2 lùi 3 số; tài liệu tham khảo 17 mục.
+Tài liệu đọc thêm cho [README](README.md). Bám **báo cáo v4 bản in 02/12/2026** ([bao_cao/baocaocodong_v4.docx](bao_cao/baocaocodong_v4.docx), 59 trang Ả Rập) và bộ kết quả [`casting_full_3models_01`](casting_full_3models_01/). Các chỗ "mục", "Bảng", "Hình" dưới đây là số trong bản in; bản này đã đánh số lại Hình/Bảng Chương 2–3 so với bản trước. Bản 60 trang (27/11/2026) thêm Hình 2.3–2.5 (phân tích khám phá dữ liệu, xem [README A2](README.md#phân-tích-khám-phá-dữ-liệu-eda)) nên các hình sau đó của Chương 2 lùi 3 số. Bản 01–02/12/2026 có 15 tài liệu tham khảo, đánh số theo thứ tự trích.
 
 ## 1. Đọc kết quả huấn luyện ba mô hình (mục 3.3)
 
@@ -157,7 +157,7 @@ Seed 42 giúp tái lập cách chia. Chia phân tầng (stratify) giữ tỷ l�
 
 ### Khối inverted residual của MobileNetV2 khác khối residual của ResNet-18 thế nào?
 
-> **ResNet-18 dùng basic block** (Hình 2.7): hai Conv 3 × 3 kèm Batch Normalization, **giữ nguyên số kênh** (ví dụ 64 → 64), cộng với đầu vào qua đường nối tắt rồi ReLU: y = ReLU(F(x) + x). Khối dư giúp mạng sâu tránh hiện tượng suy giảm (sai số huấn luyện tăng khi thêm tầng) [14]; đường tắt còn giúp gradient truyền thẳng về tầng trước, giảm gradient biến mất. Khi đổi số kênh hoặc độ phân giải, đường tắt dùng phép chiếu.
+> **ResNet-18 dùng basic block** (Hình 2.7): hai Conv 3 × 3 kèm Batch Normalization, **giữ nguyên số kênh** (ví dụ 64 → 64), cộng với đầu vào qua đường nối tắt rồi ReLU: y = ReLU(F(x) + x). Khối dư giúp mạng sâu tránh hiện tượng suy giảm (sai số huấn luyện tăng khi thêm tầng) [13]; đường tắt còn giúp gradient truyền thẳng về tầng trước, giảm gradient biến mất. Khi đổi số kênh hoặc độ phân giải, đường tắt dùng phép chiếu.
 > **MobileNetV2 dùng inverted residual** (Hình 2.9, ví dụ block_7), theo hướng mỏng → dày → mỏng:
 > 1. Conv 1 × 1 mở rộng số kênh 6 lần (64 → 384).
 > 2. Depthwise Conv 3 × 3 lọc riêng từng kênh. Cùng với bước 1 × 1, tích chập tách biệt cần ít phép tính hơn Conv 3 × 3 thường khoảng 8–9 lần.
@@ -246,7 +246,7 @@ Số liệu Bảng 3.7 cần nhớ: tại 0,5 là FN/FP = 25/12 (CNN), 7/2 (ResN
 
 ### Nhóm ảnh `new__0_*` là gì?
 
-> Chỉ nói số liệu: test có 37 ảnh lỗi tên dạng `new__0_*`, mẫu tên chỉ có trong test. CNN bỏ sót 7/37 (18,9%), so với 18/416 ≈ 4,3% ở các ảnh lỗi còn lại; ResNet-18 và MobileNetV2 không sai ảnh nào trong nhóm. Nhóm không suy đoán nguyên nhân.
+> Chỉ nói số liệu: test có 37 ảnh lỗi tên dạng `new__0_*`, mẫu tên chỉ có trong test. CNN bỏ sót 7/37 (18,92%), so với 18/416 (4,33%) ở các ảnh lỗi còn lại; ResNet-18 và MobileNetV2 không sai ảnh nào trong nhóm. Nhóm không suy đoán nguyên nhân.
 
 ### Kết quả này nói được gì về dùng ngoài thực tế?
 
@@ -266,6 +266,8 @@ Quy ước **lỗi = 0, đạt = 1** là mã nhãn để lưu dữ liệu. Khi t
 |---|---:|---:|---:|---|
 | cast_ok_0_45.jpeg | 0,848358 | 0,999593 | 0,998192 | Đạt (cả ba) |
 | cast_def_0_1059.jpeg | 0,000039 | 0,003175 | 0,000013 | Lỗi (cả ba) |
+
+*Giao diện demo hiển thị 6 chữ số thập phân như bảng trên; báo cáo làm tròn 4 chữ số (mục 3.5.3: 0,8484; 0,9996; 0,9982).*
 
 Cùng một ảnh, ba mô hình cho cùng nhãn nhưng mức điểm khác nhau. Nhãn trùng với kết quả đã lưu khi đánh giá test.
 

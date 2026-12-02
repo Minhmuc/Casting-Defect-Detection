@@ -4,8 +4,8 @@
 Thành viên: Nguyễn Quang Minh, Nông Hữu Thịnh, Vũ Ngọc Quý · GVHD: TS. Ngô Hữu Huy
 
 > README này viết để **một thành viên bất kỳ đọc xong có thể bảo vệ cả dự án**, kể cả phần mình không trực tiếp làm.
-> **Ôn nhanh bằng một tệp:** [TAI_LIEU_BAO_VE.md](TAI_LIEU_BAO_VE.md) (bản in: [TAI_LIEU_BAO_VE.pdf](TAI_LIEU_BAO_VE.pdf), 9 trang A4) gói gọn cả dự án, lý thuyết nền, phần riêng từng người, 36 câu hỏi, bẫy và demo. README này là bản đầy đủ để tra cứu sâu.
-> Báo cáo chính thức là **[bao_cao/baocaocodong_v4.docx](bao_cao/baocaocodong_v4.docx)** (bản PDF: [baocaocodong_v4.pdf](bao_cao/baocaocodong_v4.pdf)), **bản in 01/12/2026** (đã qua kiểm tra cuối trước in): 71 tờ PDF gồm bìa, 10 trang La Mã (i–x) và **60 trang** đánh số Ả Rập, tài liệu tham khảo 17 mục. Bản v3 và các bản cũ hơn chỉ để đối chiếu, **không dùng để ôn**.
+> **Ôn nhanh bằng một tệp:** [TAI_LIEU_BAO_VE.md](TAI_LIEU_BAO_VE.md) (bản in: [TAI_LIEU_BAO_VE.pdf](TAI_LIEU_BAO_VE.pdf), 9 trang A4) gói gọn cả dự án, lý thuyết nền, phần riêng từng người, 37 câu hỏi, bẫy và demo. README này là bản đầy đủ để tra cứu sâu.
+> Báo cáo chính thức là **[bao_cao/baocaocodong_v4.docx](bao_cao/baocaocodong_v4.docx)** (bản PDF: [baocaocodong_v4.pdf](bao_cao/baocaocodong_v4.pdf)), **bản in 02/12/2026** (đã qua kiểm tra cuối trước in): 70 tờ PDF gồm bìa, 10 trang La Mã (i–x) và **59 trang** đánh số Ả Rập, tài liệu tham khảo 15 mục. Bản v3 và các bản cũ hơn chỉ để đối chiếu, **không dùng để ôn**.
 > README dẫn theo **số mục, số hình, số bảng** của bản in (ví dụ "mục 2.4.5", "Bảng 3.3"). Số trang ghi chủ yếu ở [mục 8.1](#81-báo-cáo-gồm-những-gì) để lật nhanh khi bảo vệ. Bản 60 trang thêm ba hình phân tích dữ liệu (Hình 2.3–2.5) nên các hình sau đó của Chương 2 lùi 3 số (CNN là Hình 2.6, quy trình thực nghiệm là Hình 2.11); đừng dùng số hình ghi tay từ bản 58 trang.
 > Mọi con số trong README lấy từ thư mục kết quả chính thức [`casting_full_3models_01/`](casting_full_3models_01/) và khớp với báo cáo v4.
 
@@ -82,7 +82,7 @@ Sáu dòng đầu chính là **Bảng 2.2** (số ảnh qua các bước kiểm 
 | **Test** (giữ nguyên) | 453 | 262 | **715** |
 | **Tổng ảnh thực dùng** | 4.211 | 3.073 | **7.284** |
 
-- Tỷ lệ ảnh lỗi: train **57,2%**, validation **57,2%** (nhờ stratify), test **63,4%** (giữ theo nguồn).
+- Tỷ lệ ảnh lỗi: train **57,21%**, validation **57,20%** (nhờ stratify), test **63,36%** (giữ theo nguồn).
 - Trên tổng 7.284 ảnh: train ≈ 76,6%, validation ≈ 13,5%, test ≈ 9,8%. "85/15" chỉ là tỷ lệ chia **bên trong** 6.569 ảnh train sạch.
 - Ảnh nguồn: JPEG **300 × 300**, lưu 3 kênh nhưng R = G = B (nội dung xám). Kiểm cả 7.348 ảnh: **0 ảnh hỏng**, tất cả cùng 300 × 300.
 
@@ -110,8 +110,8 @@ Báo cáo vẽ chuỗi này ở **Hình 2.1 "Quy trình xử lý dữ liệu"** 
 
 Tính trên **5.583 ảnh train thực dùng**, ảnh 300 × 300, thang xám 0–255. Nguồn: báo cáo mục 2.2.1.
 
-- **Mô tả bộ dữ liệu (theo tác giả [13]):** cánh bơm chìm (*submersible pump impeller*) đúc kim loại, chụp từ trên xuống, ảnh xám, chiếu sáng ổn định. Nguồn liệt kê 7 dạng khuyết tật đúc (rỗ khí, lỗ kim, bavia, co ngót, vật liệu khuôn, kim loại rót, luyện kim) nhưng **nhãn chỉ có lỗi/đạt**. Giấy phép **CC BY-NC-ND 4.0**, nhóm dùng cho học tập. Nguồn có hai phiên bản: 1.300 ảnh 512 × 512 chưa tăng cường và 7.348 ảnh 300 × 300 đã tăng cường; nhóm dùng bản 7.348 ảnh (nhiều hơn ≈ 5,7 lần, có test cố định).
-- **Hình 2.3 – phân bố lớp:** ảnh lỗi chiếm 57,2% ở train và validation, 63,4% ở test. Lớp ít hơn vẫn trên một phần ba (2.389 ảnh đạt trong train) → **lệch nhẹ**, nên dùng thêm chỉ số theo lớp và macro F1, không dùng class weight.
+- **Mô tả bộ dữ liệu (theo tác giả [12]):** cánh bơm chìm (*submersible pump impeller*) đúc kim loại, chụp từ trên xuống, ảnh xám, chiếu sáng ổn định. Nguồn liệt kê 7 dạng khuyết tật đúc (rỗ khí, lỗ kim, bavia, co ngót, vật liệu khuôn, kim loại rót, luyện kim) nhưng **nhãn chỉ có lỗi/đạt**. Giấy phép **CC BY-NC-ND 4.0**, nhóm dùng cho học tập. Nguồn có hai phiên bản: 1.300 ảnh 512 × 512 chưa tăng cường và 7.348 ảnh 300 × 300 đã tăng cường; nhóm dùng bản 7.348 ảnh (nhiều hơn ≈ 5,7 lần, có test cố định).
+- **Hình 2.3 – phân bố lớp:** ảnh lỗi chiếm 57,21% ở train, 57,20% ở validation và 63,36% ở test. Lớp ít hơn vẫn trên một phần ba (2.389 ảnh đạt trong train) → **lệch nhẹ**, nên dùng thêm chỉ số theo lớp và macro F1, không dùng class weight.
 - **Hình 2.4 – ảnh trung bình hai lớp và hiệu tuyệt đối:** cả hai lớp có cấu trúc đồng tâm (sản phẩm đặt giữa ảnh). Hiệu trung bình 12,67 mức xám, lớn nhất 37,15 ở vòng gần tâm (r = 0,20). Khuyết tật mỗi ảnh một chỗ nên **bị phép lấy trung bình làm mờ** → mô hình phải học đặc trưng cục bộ.
 - **Hình 2.5 – độ sáng và độ tương phản:** ảnh đạt **sáng hơn ảnh lỗi khoảng 10,5 mức xám** (149,82 so với 139,28), nhưng hai phân bố vẫn chồng lấn ở 140–150. Độ tương phản 62,29 so với 58,59, chồng lấn nhiều. Nguồn không giải thích chênh lệch này; nhóm **chưa kiểm chứng** nguyên nhân.
 - **Hai lưu ý rút ra (nói đúng như báo cáo):** (1) lệch lớp nhẹ và khác nhau giữa các tập → báo cáo theo từng lớp + macro F1; (2) mô hình **có thể dựa vào độ sáng** bên cạnh dấu hiệu khuyết tật; đề tài chưa có thực nghiệm tách yếu tố này, nên kết quả Chương 3 được đọc kèm lưu ý đó.
@@ -119,7 +119,7 @@ Tính trên **5.583 ảnh train thực dùng**, ảnh 300 × 300, thang xám 0�
 #### Câu hỏi dữ liệu (DL1–DL22)
 
 **DL1. Dữ liệu lấy ở đâu? Có công khai không?**
-Bộ Casting Product Image Data for Quality Inspection trên Kaggle, công khai, có trong tài liệu tham khảo [13]. Nhóm dùng thư mục `casting_data` (7.348 ảnh 300 × 300, đã chia sẵn train/test).
+Bộ Casting Product Image Data for Quality Inspection trên Kaggle, công khai, có trong tài liệu tham khảo [12]. Nhóm dùng thư mục `casting_data` (7.348 ảnh 300 × 300, đã chia sẵn train/test).
 
 **DL2. Ảnh chụp cái gì?**
 Mặt trước cánh bơm đúc, chụp từ trên xuống, sản phẩm nằm giữa ảnh trên nền xám. Mỗi ảnh một sản phẩm.
@@ -161,7 +161,7 @@ Nhóm giữ tập test có sẵn của bộ dữ liệu để không tự chọn
 Validation dùng để chọn checkpoint, giảm tốc độ học (ReduceLROnPlateau) và chọn mô hình đề xuất. Nếu làm những việc đó bằng test thì test không còn khách quan. Test chỉ dùng một lần ở cuối.
 
 **DL15. Stratify là gì? Cho ví dụ.**
-Chia sao cho tỷ lệ lớp ở mỗi phần giống nhau. Train sạch có 57,2% ảnh lỗi → validation 564/986 = 57,2% ảnh lỗi, train 3.194/5.583 = 57,2%.
+Chia sao cho tỷ lệ lớp ở mỗi phần giống nhau. Train sạch có 57,21% ảnh lỗi → validation 564/986 = 57,20% ảnh lỗi, train 3.194/5.583 = 57,21%.
 
 **DL16. Vì sao validation 15%?**
 Chọn theo thông lệ, nhóm chưa so sánh tỷ lệ khác. 986 ảnh đủ để đánh giá ổn định (mỗi ảnh ≈ 0,1 điểm phần trăm) mà không bớt quá nhiều ảnh huấn luyện.
@@ -228,11 +228,11 @@ Dữ liệu chỉ có nhãn cấp ảnh (cả ảnh lỗi hay đạt), không c�
 θ*ₘ là nghiệm lý tưởng làm train loss nhỏ nhất (2.2). θ̂ₘ là checkpoint nhóm thật sự lưu: epoch có validation loss thấp nhất. Ví dụ MobileNetV2 lưu epoch 21 (validation loss thấp nhất, kết quả Chương 3), trong khi train loss thấp nhất lại ở epoch 30.
 
 **K4. Vì sao không so với kết quả của các bài báo khác?**
-Các công trình [11, 12] dùng cách chia, phiên bản dữ liệu và cấu hình khác. So số với họ không cùng điều kiện, nên nhóm chỉ so ba mô hình tự chạy trên cùng dữ liệu và cùng quy tắc đánh giá.
+Các công trình [10, 11] dùng cách chia, phiên bản dữ liệu và cấu hình khác. So số với họ không cùng điều kiện, nên nhóm chỉ so ba mô hình tự chạy trên cùng dữ liệu và cùng quy tắc đánh giá.
 
 #### Mục 2.2.1. Nguồn dữ liệu và quy ước nhãn
 
-**Mục này nói gì.** Dữ liệu là bộ *Casting Product Image Data for Quality Inspection* [13], thư mục `casting_data`: 7.348 ảnh JPEG 300 × 300 (train 6.633, test 715). Bảng 2.1 quy ước nhãn 0 = lỗi, 1 = đạt. Bộ nguồn đã có sẵn ảnh tăng cường. Hình 2.1 (đầu mục 2.2) là sơ đồ xử lý dữ liệu; Hình 2.2 là ảnh mẫu hai lớp sau tiền xử lý. Bản 60 trang thêm mô tả bộ dữ liệu (cánh bơm chìm, 7 dạng khuyết tật, giấy phép CC BY-NC-ND 4.0, hai phiên bản) và phần phân tích khám phá dữ liệu với **Hình 2.3–2.5** (xem [EDA ở A2](#phân-tích-khám-phá-dữ-liệu-eda)).
+**Mục này nói gì.** Dữ liệu là bộ *Casting Product Image Data for Quality Inspection* [12], thư mục `casting_data`: 7.348 ảnh JPEG 300 × 300 (train 6.633, test 715). Bảng 2.1 quy ước nhãn 0 = lỗi, 1 = đạt. Bộ nguồn đã có sẵn ảnh tăng cường. Hình 2.1 (đầu mục 2.2) là sơ đồ xử lý dữ liệu; Hình 2.2 là ảnh mẫu hai lớp sau tiền xử lý. Bản 60 trang thêm mô tả bộ dữ liệu (cánh bơm chìm, 7 dạng khuyết tật, giấy phép CC BY-NC-ND 4.0, hai phiên bản) và phần phân tích khám phá dữ liệu với **Hình 2.3–2.5** (xem [EDA ở A2](#phân-tích-khám-phá-dữ-liệu-eda)).
 
 **Hiểu từ gốc.**
 
@@ -462,7 +462,7 @@ Với hai lớp, hai cách tương đương: softmax hai lớp cho p(đạt) = �
 **Hiểu từ gốc.**
 
 - **Basic block:** nhánh F(x) gồm hai Conv 3 × 3 kèm Batch Normalization. Đầu ra **y = ReLU(F(x) + x)**: cộng đầu vào x (đường nối tắt) với F(x) rồi mới ReLU. Khối chỉ phải học **phần chênh lệch** F(x) so với x.
-- **Vì sao giúp gradient?** Trước ReLU, y = F(x) + x, nên đạo hàm theo x là F′(x) + **1**. Số "+1" là đường đi thẳng cho gradient. *Ví dụ minh họa:* nếu mỗi khối chỉ cho qua hệ số 0,5, qua 8 khối còn 0,5⁸ ≈ 0,004. Có nối tắt thì hệ số mỗi khối là khoảng 1 + F′ thay vì chỉ F′, nên tích qua nhiều khối không co về 0 nhanh như vậy. Điều này giảm hiện tượng gradient biến mất (mục 1.5.2). Nói gọn: đường tắt giống một đường cao tốc cho gradient chạy thẳng về các tầng đầu, nên tín hiệu học không bị mờ dần qua nhiều tầng. **Lưu ý khi trích [14]:** bài gốc của He và cộng sự nêu động cơ của khối dư là hiện tượng **suy giảm (degradation)**: thêm tầng mà sai số huấn luyện lại tăng. Báo cáo gắn [14] vào ý này; ý gradient là giải thích bổ sung, không gán cho [14].
+- **Vì sao giúp gradient?** Trước ReLU, y = F(x) + x, nên đạo hàm theo x là F′(x) + **1**. Số "+1" là đường đi thẳng cho gradient. *Ví dụ minh họa:* nếu mỗi khối chỉ cho qua hệ số 0,5, qua 8 khối còn 0,5⁸ ≈ 0,004. Có nối tắt thì hệ số mỗi khối là khoảng 1 + F′ thay vì chỉ F′, nên tích qua nhiều khối không co về 0 nhanh như vậy. Điều này giảm hiện tượng gradient biến mất (mục 1.5.2). Nói gọn: đường tắt giống một đường cao tốc cho gradient chạy thẳng về các tầng đầu, nên tín hiệu học không bị mờ dần qua nhiều tầng. **Lưu ý khi trích [13]:** bài gốc của He và cộng sự nêu động cơ của khối dư là hiện tượng **suy giảm (degradation)**: thêm tầng mà sai số huấn luyện lại tăng. Báo cáo gắn [13] vào ý này; ý gradient là giải thích bổ sung, không gán cho [13].
 - Khi đổi số kênh hoặc độ phân giải (64 → 128…), nhánh tắt dùng **phép chiếu** để hai tensor cùng kích thước mới cộng được.
 - **Cấu trúc** (Bảng 2.6): Conv 7 × 7 stride 2 → MaxPool → 4 nhóm, mỗi nhóm **2 basic block**, kênh 64/128/256/512 → đầu ra 7 × 7 × 512 → GAP → 512 số → Dense 64 → Dropout 0,3 → Dense 1.
 - **Đóng băng:** `trainable=False` (không cập nhật trọng số; trong Keras, BN bị đặt `trainable=False` cũng tự chạy chế độ suy luận) **và** gọi với `training=False` (Batch Normalization dùng trung bình, phương sai đã lưu từ ImageNet, không tính lại theo batch và không cập nhật; giữ được chế độ này kể cả khi sau này mở khóa để fine-tune). Nói gọn: `trainable=False` khóa trọng số; `training=False` bắt BN dùng số trung bình cũ của ImageNet; nhóm khóa cả hai. Backbone **vẫn chạy xuôi** ở mỗi batch để tạo 512 đặc trưng.
@@ -471,7 +471,7 @@ Với hai lớp, hai cách tương đương: softmax hai lớp cho p(đạt) = �
 **Thầy dễ hỏi.**
 
 **K28. Viết công thức khối dư, giải thích vì sao học dễ hơn.**
-y = ReLU(F(x) + x). Mạng chỉ cần học phần sai khác F(x); nếu khối không cần thay đổi gì thì F(x) ≈ 0 là đủ. Động cơ trong bài gốc [14] là hiện tượng suy giảm: mạng sâu hơn có sai số huấn luyện cao hơn mạng nông; với nối tắt, khối chỉ cần F(x) ≈ 0 để giữ nguyên đầu vào nên mạng sâu ít nhất làm tốt bằng mạng nông. Đường nối tắt còn cho gradient đi thẳng về tầng trước, hỗ trợ giảm gradient biến mất.
+y = ReLU(F(x) + x). Mạng chỉ cần học phần sai khác F(x); nếu khối không cần thay đổi gì thì F(x) ≈ 0 là đủ. Động cơ trong bài gốc [13] là hiện tượng suy giảm: mạng sâu hơn có sai số huấn luyện cao hơn mạng nông; với nối tắt, khối chỉ cần F(x) ≈ 0 để giữ nguyên đầu vào nên mạng sâu ít nhất làm tốt bằng mạng nông. Đường nối tắt còn cho gradient đi thẳng về tầng trước, hỗ trợ giảm gradient biến mất.
 
 **K29. ResNet-18 dùng bottleneck 1 × 1 – 3 × 3 – 1 × 1 phải không?**
 **Không.** ResNet-18 dùng **basic block** hai Conv 3 × 3. Bottleneck 1 × 1 – 3 × 3 – 1 × 1 là của ResNet-50 trở lên.
@@ -521,7 +521,7 @@ Inverted: mở rộng kênh ở giữa (64 → 384 → 64), hẹp ở hai đầu
 Vì đầu Dense mới nhận 1.280 đặc trưng (MobileNetV2) so với 512 (ResNet-18). (1.280 + 1) × 64 + 65 = 82.049 lớn hơn (512 + 1) × 64 + 65 = 32.897.
 
 **K35. Đóng băng mà ResNet-18 vẫn huấn luyện lâu hơn MobileNetV2?**
-Đúng (990,97 s so với 557,11 s, một lượt trên T4, Chương 3). Backbone đóng băng vẫn phải chạy xuôi cho mọi ảnh ở mọi epoch, cả train lẫn validation. Backbone ResNet-18 nặng hơn MobileNetV2 nhiều về phép tính: khoảng 1,8 × 10⁹ FLOPs cho một ảnh 224 × 224 [14] so với khoảng 300 triệu phép nhân–cộng [15] (MobileNetV2 dùng tích chập tách biệt để nhẹ). Báo cáo giải thích đúng theo hai con số này (mục 3.4.3). Vì vậy thời gian chủ yếu do phần chạy xuôi quyết định; số tham số được học (32.897 so với 82.049) ảnh hưởng rất ít. Đây chỉ là một lượt đo; thời gian còn phụ thuộc bước resize, đọc ghi bộ nhớ, mức tận dụng GPU.
+Đúng (990,97 s so với 557,11 s, một lượt trên T4, Chương 3). Backbone đóng băng vẫn phải chạy xuôi cho mọi ảnh ở mọi epoch, cả train lẫn validation. Backbone ResNet-18 nặng hơn MobileNetV2 nhiều về phép tính: khoảng 1,8 × 10⁹ FLOPs cho một ảnh 224 × 224 [13] so với khoảng 300 triệu phép nhân–cộng [14] (MobileNetV2 dùng tích chập tách biệt để nhẹ). Báo cáo giải thích đúng theo hai con số này (mục 3.4.3). Vì vậy thời gian chủ yếu do phần chạy xuôi quyết định; số tham số được học (32.897 so với 82.049) ảnh hưởng rất ít. Đây chỉ là một lượt đo; thời gian còn phụ thuộc bước resize, đọc ghi bộ nhớ, mức tận dụng GPU.
 
 #### Mục 2.4.1. Thiết kế ba cấu hình thực nghiệm
 
@@ -879,6 +879,8 @@ Kết quả đúng phải như Hình 3.12 và 3.13 của báo cáo:
 | | ResNet-18 | Lỗi | 0,003175 | 0,996825 |
 | | MobileNetV2 | Lỗi | 0,000013 | 0,999987 |
 
+*Giao diện demo hiển thị 6 chữ số như bảng trên; báo cáo làm tròn 4 chữ số (mục 3.5.3).*
+
 Nếu máy demo hỏng khi bảo vệ: mở Hình 3.12 và 3.13 trong báo cáo, hoặc ảnh chụp giao diện `demo/reference/demo_cast_ok_0_45.png` và `demo/reference/demo_cast_def_0_1059.png`.
 
 ### 3.5. Lỗi thường gặp
@@ -1015,7 +1017,7 @@ Giải thích từng thành phần bằng lời:
 | Tổng tham số | 11.219.009 | 2.340.033 |
 | Tham số được học | **32.897** = (512 + 1) × 64 + 65 | **82.049** = (1.280 + 1) × 64 + 65 |
 
-**ResNet-18 (basic block):** hai Conv 3 × 3 giữ nguyên số kênh (ví dụ 64 → 64), kèm Batch Normalization, tạo `F(x)`; cộng với đầu vào `x` qua đường nối tắt rồi ReLU. Khối dư giúp mạng sâu tránh hiện tượng suy giảm (thêm tầng mà sai số huấn luyện tăng) [14]; đường nối tắt còn giúp gradient đi thẳng về các tầng trước, hỗ trợ giảm gradient biến mất. Khi đổi số kênh hoặc độ phân giải, đường tắt dùng phép chiếu (Conv 1 × 1). Bốn nhóm, mỗi nhóm 2 basic block, số kênh 64/128/256/512 (Hình 2.8, Bảng 2.6).
+**ResNet-18 (basic block):** hai Conv 3 × 3 giữ nguyên số kênh (ví dụ 64 → 64), kèm Batch Normalization, tạo `F(x)`; cộng với đầu vào `x` qua đường nối tắt rồi ReLU. Khối dư giúp mạng sâu tránh hiện tượng suy giảm (thêm tầng mà sai số huấn luyện tăng) [13]; đường nối tắt còn giúp gradient đi thẳng về các tầng trước, hỗ trợ giảm gradient biến mất. Khi đổi số kênh hoặc độ phân giải, đường tắt dùng phép chiếu (Conv 1 × 1). Bốn nhóm, mỗi nhóm 2 basic block, số kênh 64/128/256/512 (Hình 2.8, Bảng 2.6).
 
 **MobileNetV2 (inverted residual, ví dụ block_7):** Conv 1 × 1 mở rộng 64 → 384 kênh → depthwise 3 × 3 lọc riêng từng kênh → Conv 1 × 1 chiếu về 64 kênh, **không ReLU** (linear bottleneck) → cộng với đầu vào. Gọi là "ngược" vì mở rộng ở giữa, hẹp ở hai đầu. Tích chập tách biệt (depthwise + 1 × 1) cần ít phép tính hơn Conv 3 × 3 thường khoảng 8–9 lần. Hàm kích hoạt là ReLU6 (ReLU chặn trên ở 6).
 
@@ -1169,12 +1171,12 @@ Số ảnh sai: CNN 37, ResNet-18 9, MobileNetV2 4. Hình 3.8 (CNN) và Hình 3.
 
 | Ảnh | Nhãn thật | p_ok | Dự đoán |
 |---|---|---:|---|
-| `cast_def_0_150.jpeg` | Lỗi | 0,955552 | Đạt (bỏ sót, điểm đạt cao) |
-| `cast_def_0_2102.jpeg` | Lỗi | 0,502379 | Đạt (bỏ sót, sát ngưỡng 0,5) |
-| `cast_ok_0_16.jpeg` | Đạt | 0,228884 | Lỗi (báo nhầm) |
-| `cast_ok_0_7839.jpeg` | Đạt | 0,244992 | Lỗi (báo nhầm) |
+| `cast_def_0_150.jpeg` | Lỗi | 0,9556 | Đạt (bỏ sót, điểm đạt cao) |
+| `cast_def_0_2102.jpeg` | Lỗi | 0,5024 | Đạt (bỏ sót, sát ngưỡng 0,5) |
+| `cast_ok_0_16.jpeg` | Đạt | 0,2289 | Lỗi (báo nhầm) |
+| `cast_ok_0_7839.jpeg` | Đạt | 0,2450 | Lỗi (báo nhầm) |
 
-- `cast_def_0_150.jpeg` bị **cả ba mô hình** đoán là đạt (p_ok 0,708656 ở CNN, 0,979930 ở ResNet-18, 0,955552 ở MobileNetV2). Đây là ảnh test duy nhất cả ba cùng sai. Nhìn bằng mắt, nhóm không thấy vết lỗi rõ ở mép và bề mặt như các ảnh lỗi khác (mục 3.5.1).
+- `cast_def_0_150.jpeg` bị **cả ba mô hình** đoán là đạt (p_ok 0,7087 ở CNN, 0,9799 ở ResNet-18, 0,9556 ở MobileNetV2). Đây là ảnh test duy nhất cả ba cùng sai. Nhìn bằng mắt, nhóm không thấy vết lỗi rõ ở mép và bề mặt như các ảnh lỗi khác (mục 3.5.1).
 - **Nhóm chưa biết nguyên nhân.** Dữ liệu không có chú giải vị trí lỗi; muốn tìm hiểu cần công cụ giải thích như Grad-CAM, nhóm **chưa làm**. Không tự bịa nguyên nhân.
 - Điểm sigmoid **chưa hiệu chuẩn**: `p_ok = 0,96` không có nghĩa "đúng 96%". Một ảnh sai vẫn có thể được cho điểm cao.
 
@@ -1191,7 +1193,7 @@ Số ảnh sai: CNN 37, ResNet-18 9, MobileNetV2 4. Hình 3.8 (CNN) và Hình 3.
 - Có ảnh một mô hình sai rất tự tin mà mô hình khác đúng rất chắc: `cast_def_0_2177.jpeg` có p_ok 0,9878 ở ResNet-18, trong khi CNN cho 0,0003, MobileNetV2 cho 0,0063.
 - Kết luận: phần lớn ảnh sai **gắn với từng mô hình**, không phải ảnh mà mọi mô hình đều thấy khó.
 
-**Nhóm 37 ảnh `new__0_*` (chỉ nói số liệu).** Tập test có 37 ảnh lỗi tên dạng `new__0_*`, mẫu tên này chỉ có trong test. CNN bỏ sót 7/37 (18,9%), so với 18/416 ≈ 4,3% ở các ảnh lỗi còn lại. ResNet-18 và MobileNetV2 không sai ảnh nào trong nhóm. Báo cáo không suy đoán nguyên nhân; khi bị hỏi, chỉ nêu số và nói nhóm chưa có thông tin về nguồn gốc nhóm ảnh này.
+**Nhóm 37 ảnh `new__0_*` (chỉ nói số liệu).** Tập test có 37 ảnh lỗi tên dạng `new__0_*`, mẫu tên này chỉ có trong test. CNN bỏ sót 7/37 (18,92%), so với 18/416 (4,33%) ở các ảnh lỗi còn lại. ResNet-18 và MobileNetV2 không sai ảnh nào trong nhóm. Báo cáo không suy đoán nguyên nhân; khi bị hỏi, chỉ nêu số và nói nhóm chưa có thông tin về nguồn gốc nhóm ảnh này.
 
 **Phân bố p_ok (Hình 3.11).** Hình vẽ phân bố p_ok của ảnh lỗi và ảnh đạt trên test, trục tung thang logarit, tam giác dưới trục hoành là ảnh sai.
 
@@ -1222,7 +1224,7 @@ Số ảnh sai: CNN 37, ResNet-18 9, MobileNetV2 4. Hình 3.8 (CNN) và Hình 3.
   Dung sai: tương đối 10⁻³, tuyệt đối 10⁻⁴. Phép này chỉ chứng minh **tệp nạp lại cho cùng kết quả**, không phải đo độ chính xác. Độ chính xác là 715 ảnh test ở mục 3.4.
 - Trên Windows, lớp `ResNetImageConverter` của ResNet-18 được dựng lại bằng các tầng Keras (resize, nhân scale, cộng offset) rồi nạp trọng số gốc (`demo/inference.py`).
 - **Demo** (mục 3.5.3, Hình 3.12, 3.13): chọn một hoặc cả ba mô hình, nhận nhiều ảnh, hiện nhãn và điểm 6 chữ số thập phân, xuất CSV/JSON. Khi nạp, ứng dụng đối chiếu tệp mô tả với cấu hình thực nghiệm và chỉ nhận mô hình có mã băm SHA-256 trùng checkpoint lúc huấn luyện. Tệp ảnh hỏng được báo lỗi riêng, các ảnh hợp lệ vẫn chạy.
-- Điểm của **một ảnh** (ví dụ 0,998192) khác với **accuracy toàn tập** (99,44%).
+- Điểm của **một ảnh** (ví dụ 0,9982) khác với **accuracy toàn tập** (99,44%).
 
 ### 4.12. Hạn chế (mục 3.5.4)
 
@@ -1344,7 +1346,7 @@ Không. Mỗi đỉnh hồi phục ngay epoch sau. Ví dụ CNN epoch 17 → 18 
 MobileNetV2 có dấu hiệu nhẹ sau epoch 21: train loss giảm 0,0119 → 0,0046, validation loss kết thúc 0,0179 (cao hơn 0,0150). Nhóm dùng checkpoint epoch 21. CNN chưa thấy quá khớp. Accuracy 99% một mình chưa đủ để kết luận; phải xem train và validation qua nhiều epoch.
 
 **20. ResNet-18 học ít tham số nhất sao lại chạy lâu nhất (990,97 s)?**
-Backbone đóng băng vẫn phải tính xuôi cho mọi batch. ResNet-18 có backbone nặng hơn MobileNetV2 về phép tính (≈ 1,8 × 10⁹ FLOPs so với ≈ 300 triệu phép nhân–cộng mỗi ảnh [14], [15]). Thời gian phụ thuộc lượng tính toán, không phụ thuộc số tham số được học.
+Backbone đóng băng vẫn phải tính xuôi cho mọi batch. ResNet-18 có backbone nặng hơn MobileNetV2 về phép tính (≈ 1,8 × 10⁹ FLOPs so với ≈ 300 triệu phép nhân–cộng mỗi ảnh [13], [14]). Thời gian phụ thuộc lượng tính toán, không phụ thuộc số tham số được học.
 
 ### D. Kết quả
 
@@ -1427,13 +1429,13 @@ Gần như không. CNN và ResNet-18 cùng sai 2 ảnh; CNN và MobileNetV2 cùn
 Mỗi mô hình một biểu đồ: phân bố p_ok của ảnh lỗi và ảnh đạt, trục tung thang logarit, tam giác là ảnh sai. MobileNetV2 tách rõ: 448/453 ảnh lỗi có p_ok < 0,05, 253/262 ảnh đạt có p_ok > 0,95, chỉ 7 ảnh trong khoảng 0,2–0,8. CNN trải rộng: 76 ảnh trong khoảng đó, 28 ảnh sai. Ở cả ba mô hình, mọi ảnh có độ tự tin ≥ 0,99 đều đúng (323 / 649 / 686 ảnh), nhưng vẫn có ảnh sai dù độ tự tin ≥ 0,9 (6 / 3 / 1). Điểm chưa hiệu chuẩn nên không đọc p_ok là xác suất thật (mục 3.5.1).
 
 **43. Nhóm ảnh `new__0_*` là gì?**
-Chỉ nói số liệu. Test có 37 ảnh lỗi tên dạng `new__0_*`, mẫu tên chỉ có trong test. CNN bỏ sót 7/37 (18,9%), so với 18/416 ≈ 4,3% ở các ảnh lỗi còn lại. ResNet-18 và MobileNetV2 không sai ảnh nào trong nhóm. Nhóm không có thông tin về nguồn gốc nhóm ảnh này nên không suy đoán nguyên nhân.
+Chỉ nói số liệu. Test có 37 ảnh lỗi tên dạng `new__0_*`, mẫu tên chỉ có trong test. CNN bỏ sót 7/37 (18,92%), so với 18/416 (4,33%) ở các ảnh lỗi còn lại. ResNet-18 và MobileNetV2 không sai ảnh nào trong nhóm. Nhóm không có thông tin về nguồn gốc nhóm ảnh này nên không suy đoán nguyên nhân.
 
 **44. Phần phân tích khám phá dữ liệu (Hình 2.3–2.5) rút ra được gì?**
-Hai điều. Lệch lớp nhẹ (lỗi 57,2% ở train, 63,4% ở test) nên báo cáo dùng chỉ số theo lớp và macro F1. Ảnh đạt sáng hơn ảnh lỗi khoảng 10,5 mức xám, nên mô hình có thể dựa một phần vào độ sáng; nhóm chưa kiểm chứng, và bản in ghi điều này thành hạn chế ở mục 3.5.4, trong Kết luận, kèm hướng phát triển "kiểm tra ảnh hưởng của độ sáng tổng thể đến dự đoán".
+Hai điều. Lệch lớp nhẹ (lỗi 57,21% ở train, 63,36% ở test) nên báo cáo dùng chỉ số theo lớp và macro F1. Ảnh đạt sáng hơn ảnh lỗi khoảng 10,5 mức xám, nên mô hình có thể dựa một phần vào độ sáng; nhóm chưa kiểm chứng, và bản in ghi điều này thành hạn chế ở mục 3.5.4, trong Kết luận, kèm hướng phát triển "kiểm tra ảnh hưởng của độ sáng tổng thể đến dự đoán".
 
 **45. Tài liệu tham khảo có bao nhiêu mục? Mới thêm gì?**
-17 mục. Bản 27/11 thêm [9] Deng và cộng sự (CVPR 2009) cho bộ ImageNet, dẫn ở mục 1.5.4 và 2.3.1, và [17] tài liệu Streamlit, dẫn ở mục 3.5.3. Các bài báo khác dùng bản đã xuất bản (ResNet CVPR 2016, MobileNetV2 CVPR 2018, Adam ICLR 2015, Guo ICML 2017), không dùng bản arXiv.
+15 mục, mục nào cũng làm nguồn cho nội dung báo cáo. Bản 02/12 bỏ hai tài liệu chỉ nêu tên công cụ (Keras API, Streamlit); ý Dropout chuyển sang trích [1]. ImageNet là [8] (Deng và cộng sự, CVPR 2009), dẫn ở mục 1.5.4 và 2.3.1. Các tài liệu công nghệ còn giữ đều làm nguồn: [4] TensorFlow cho ví dụ Hình 1.4, [6] scikit-learn cho Hình 1.7 và cách chia tập, [9] Keras cho kỹ thuật học chuyển giao, [15] KerasHub cho nguồn trọng số ResNet-18. Các bài báo khác dùng bản đã xuất bản (ResNet CVPR 2016, MobileNetV2 CVPR 2018, Adam ICLR 2015, Guo ICML 2017), không dùng bản arXiv.
 
 **46. So với các nghiên cứu khác cùng bộ dữ liệu thì sao?**
 Phan, Doan, Luu (2025, IJAAS 14(3):838–848) dùng cùng tập test 715 ảnh: VGG16 sai 3, ResNet50 sai 2, CNN tự xây sai 17; có augmentation, không nhắc ảnh trùng. Somasundaram và cộng sự (2025, IJEECS 40(2)) đạt 711/715. MobileNetV2 của nhóm sai 4, ngang mặt bằng. CNN của nhóm sai 37 vì là baseline nhỏ 3 khối, học từ đầu, không augmentation, dùng làm mốc. Điểm riêng: nhóm loại 64 ảnh train trùng pixel với test bằng SHA-256; các nguồn đọc được không xử lý việc này. Báo cáo không trích các bài này; bản PDF và ghi chú ở [docs/trenmang/](docs/trenmang/).
@@ -1485,7 +1487,7 @@ Gợi ý chia phần trình bày theo phân công (nhóm tự chốt lại thứ
 
 ### 8.1. Báo cáo gồm những gì
 
-Bản in 01/12/2026: 71 tờ PDF = bìa + 10 trang La Mã (i–x: Lời cảm ơn, Mục lục, Phân công, Danh mục hình vii, Danh mục bảng viii, Viết tắt ix, Mở đầu x) + **60 trang Ả Rập** (Chương 1 từ tr. 1, Chương 2 tr. 20, Chương 3 tr. 40, Kết luận tr. 57, Tài liệu tham khảo tr. 58, Phụ lục tr. 60). Toàn báo cáo có 37 hình và 23 bảng.
+Bản in 02/12/2026: 70 tờ PDF = bìa + 10 trang La Mã (i–x: Lời cảm ơn, Mục lục, Phân công, Danh mục hình vii, Danh mục bảng viii, Viết tắt ix, Mở đầu x) + **59 trang Ả Rập** (Chương 1 từ tr. 1, Chương 2 tr. 20, Chương 3 tr. 40, Kết luận tr. 57, Tài liệu tham khảo tr. 58, Phụ lục tr. 59). Toàn báo cáo có 37 hình và 23 bảng.
 
 | Phần | Nội dung | Hình, bảng, công thức |
 |---|---|---|
@@ -1494,7 +1496,7 @@ Bản in 01/12/2026: 71 tờ PDF = bìa + 10 trang La Mã (i–x: Lời cảm ơ
 | **Chương 1. Cơ sở lý thuyết** | 1.1 học máy, học sâu · 1.2 toán nền tảng (tensor, xác suất, entropy, gradient) · 1.3 học từ dữ liệu · 1.4 hàm mục tiêu, tối ưu, khái quát hóa · 1.5 mạng nơ-ron và CNN (1.5.3 tích chập và tầng gộp, 1.5.4 cấu trúc CNN và học chuyển giao) · 1.6 kết luận | Hình 1.1–1.13, Bảng 1.1–1.2, công thức (1.1)–(1.11); (1.11) là công thức kích thước đầu ra Conv |
 | **Chương 2. Phương pháp và mô hình** | 2.1 phát biểu bài toán · 2.2 dữ liệu (2.2.1 nguồn, nhãn và **phân tích khám phá dữ liệu**, 2.2.2 kiểm trùng, 2.2.3 chia tập, 2.2.4 chuẩn hóa) · 2.3 ba mô hình (2.3.2 CNN, 2.3.3 ResNet-18, 2.3.4 MobileNetV2) · 2.4 huấn luyện (2.4.1 ba cấu hình, 2.4.3 checkpoint, 2.4.4 tiêu chí đánh giá, 2.4.5 chọn mô hình trước test) · 2.5 kết luận | Bảng 2.1 nhãn · **2.2 số ảnh qua các bước** · 2.3 vai trò ba tập · 2.4 đầu vào/chuẩn hóa · 2.5 CNN · 2.6 ResNet-18 · 2.7 MobileNetV2 · 2.8 ba cấu hình · 2.9 thiết lập huấn luyện · **2.10 điểm giống/khác** · 2.11 ma trận nhầm lẫn. **Hình 2.1 quy trình xử lý dữ liệu** · 2.2 ảnh mẫu · **2.3 phân bố lớp · 2.4 ảnh trung bình hai lớp · 2.5 độ sáng và độ tương phản** · 2.6 CNN · 2.7 basic block · 2.8 ResNet-18 · 2.9 inverted residual · 2.10 MobileNetV2 · **2.11 quy trình thực nghiệm**. Công thức (2.1) mô hình, (2.2)–(2.3) bài toán tối ưu và BCE, (2.4) sigmoid, (2.5) accuracy và precision, (2.6) recall và F1 |
 | **Chương 3. Kết quả thực nghiệm bài toán kiểm tra lỗi sản phẩm đúc kim loại** | 3.1 môi trường · 3.2 kiểm tra và chia dữ liệu · 3.3 kết quả huấn luyện (3.3.1 checkpoint, 3.3.2–3.3.4 từng mô hình, **3.3.5 so sánh ba mô hình**) · 3.4 đánh giá trên test (3.4.1 chỉ số, 3.4.2 ma trận, 3.4.3 so sánh, **3.4.4 ảnh hưởng của ngưỡng**) · 3.5 phân tích và minh họa (3.5.1 ảnh đúng/sai, 3.5.2 lưu và kiểm tra mô hình, 3.5.3 demo, 3.5.4 hạn chế) · 3.6 kết luận | Bảng 3.1 phân bố dữ liệu · 3.2 checkpoint và thời gian · **3.3 accuracy/precision/recall/F1 lớp lỗi** · **3.4 chỉ số theo từng lớp** · **3.5 TP/FN/FP/TN** · **3.6 chi phí** · **3.7 FN/FP theo ngưỡng** · 3.8 bốn ảnh MobileNetV2 sai · **3.9 ảnh sai chung** · 3.10 kiểm chứng sau nạp. Hình 3.1–3.3 đường học · **3.4 validation loss chung trục** · 3.5–3.7 ma trận nhầm lẫn · 3.8–3.10 ảnh đúng/sai · **3.11 phân bố pₒₖ** · 3.12–3.13 demo |
-| Kết luận, Tài liệu tham khảo (17 tài liệu; [9] ImageNet, [17] Streamlit thêm ngày 27/11), Phụ lục A (link Google Drive mã nguồn), Phụ lục B (Bảng B.1 khai báo công cụ AI) | | |
+| Kết luận, Tài liệu tham khảo (15 tài liệu, đánh số theo thứ tự trích; [8] ImageNet), Phụ lục A (link Google Drive mã nguồn), Phụ lục B (Bảng B.1 khai báo công cụ AI) | | |
 
 **Lật nhanh khi bảo vệ (số trang in ở chân trang):**
 
@@ -1588,7 +1590,7 @@ Bảng 3.7 (mục 3.4.4) đếm FN, FP của ba mô hình trên 715 ảnh test t
 
 | Tài liệu | Dùng khi |
 |---|---|
-| [Báo cáo v4 (.docx)](bao_cao/baocaocodong_v4.docx) · [PDF](bao_cao/baocaocodong_v4.pdf) | Bản in 01/12/2026 (60 trang Ả Rập, TLTK 17 mục), bản nộp và bản dùng khi bảo vệ |
+| [Báo cáo v4 (.docx)](bao_cao/baocaocodong_v4.docx) · [PDF](bao_cao/baocaocodong_v4.pdf) | Bản in 02/12/2026 (59 trang Ả Rập, TLTK 15 mục), bản nộp và bản dùng khi bảo vệ |
 | [HUONG_DAN_BAO_VE.md](HUONG_DAN_BAO_VE.md) | Đọc thêm: giải thích từng phần Chương 2–3 và trình tự nói |
 | [CAU_HOI_VA_GIAI_THICH_BAO_VE.md](CAU_HOI_VA_GIAI_THICH_BAO_VE.md) | Đọc thêm: câu hỏi theo chủ đề, cách đọc biểu đồ và ma trận |
 | [Casting.ipynb](Casting.ipynb) | Xem mã và output lượt chính thức |
@@ -1598,8 +1600,8 @@ Bảng 3.7 (mục 3.4.4) đếm FN, FP của ba mô hình trên 715 ảnh test t
 | [test_predictions_cnn.csv](casting_full_3models_01/test_predictions_cnn.csv) · [resnet18](casting_full_3models_01/test_predictions_resnet18.csv) · [mobilenetv2](casting_full_3models_01/test_predictions_mobilenetv2.csv) | p_ok từng ảnh test: nguồn của Bảng 3.7, 3.9, Hình 3.11 và phép so 11 ảnh bất đồng |
 | [Lịch sử CNN](casting_full_3models_01/history_cnn.csv) · [ResNet-18](casting_full_3models_01/history_resnet18.csv) · [MobileNetV2](casting_full_3models_01/history_mobilenetv2.csv) | Xem từng epoch (cột `epoch` đếm từ 0, báo cáo đếm từ 1) |
 | [Kiểm chứng MobileNetV2](casting_full_3models_01/demo/verification.json) · [Kiểm chứng ba mô hình](demo/models/comparison_verification.json) | Bảng 3.10 (tệp thứ hai nằm trong `demo/models/`, chỉ có sau khi chạy `prepare_models.py`) |
-| [Thư mục Google Drive của nhóm](https://drive.google.com/drive/folders/1otbkaT-wvJfNERf_CL0uapmz2M2ebSnR?usp=sharing) | Mã nguồn nộp kèm (Phụ lục) |
-| [Nguồn dữ liệu Kaggle](https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product) | Tài liệu [13] |
+| [Thư mục Google Drive của nhóm](https://drive.google.com/drive/folders/1otbkaT-wvJfNERf_CL0uapmz2M2ebSnR) | Mã nguồn nộp kèm (Phụ lục) |
+| [Nguồn dữ liệu Kaggle](https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product) | Tài liệu [12] |
 | [prompt/](prompt/) | Prompt và meta-prompt của dự án (quy ước trong AGENTS.md) |
 
 ### 9.2. Checklist trước buổi bảo vệ
